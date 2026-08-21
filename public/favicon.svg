@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#0C0C18" />
+  <circle cx="16" cy="15" r="9" fill="#F2EDE4" />
+  <text x="16" y="20" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#0C0C18" text-anchor="middle">G</text>
+  <circle cx="22" cy="20" r="2.4" fill="#6B52FF" />
+</svg>

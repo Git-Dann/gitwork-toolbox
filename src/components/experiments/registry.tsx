@@ -1,0 +1,90 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { AsciiMirror } from "./ascii-mirror";
+import { Constellation } from "./constellation";
+import { HeadsExperiment } from "./heads-experiment";
+import { PosterPress } from "./poster-press";
+import { ShipIt } from "./ship-it";
+import { TypingRace } from "./typing-race";
+import type { RoomData } from "./room-data";
+
+export type Experiment = {
+  slug: string;
+  name: string;
+  /** One line, on the accordion row. */
+  blurb: string;
+  /** What it is and how it works, shown once it is open. */
+  note: string;
+  credits: { label: string; href?: string }[];
+  render: (data: RoomData) => ReactNode;
+};
+
+/**
+ * The room's contents. Add an entry and it appears in the accordion — that is the whole
+ * registration step, and the reason each experiment is a plain component rather than a
+ * route.
+ */
+export const EXPERIMENTS: Experiment[] = [
+  {
+    slug: "heads",
+    name: "All my friends are made of JavaScript",
+    blurb: "A contact sheet of generated faces that watch the cursor",
+    note:
+      "Every head is recomputed from one integer, so a sheetful costs one number a head and not one of them is stored anywhere. Who the head is (skull, features, ink) is kept apart from what it is doing (turn, blink, gaze, mouth) and from how both get drawn — which is why the drawing code works nothing out for itself. Line art on canvas, no libraries.",
+    credits: [
+      {
+        label: "after Nikolaj Sokolowski's version",
+        href: "https://allmyfriendsaremadeofjavascript.nikolaj-sokolowski.de/docs/",
+      },
+      { label: "concept from a post by @mannay" },
+      { label: "built here from scratch" },
+    ],
+    render: () => <HeadsExperiment />,
+  },
+  {
+    slug: "constellation",
+    name: "The toolbox as a night sky",
+    blurb: "All 239 tools as drifting stars, wired up where they share a category",
+    note:
+      "Every tool on the site is a star, pulled towards its area and pushed off its neighbours by a small force simulation, so the six areas settle into clusters without anyone placing them. A line is drawn between two tools only when they share a category and have drifted close enough to reach — which is why the picture is a constellation rather than a hairball. Recommended tools carry their names; hover any other star to read it, click to open it.",
+    credits: [{ label: "our own data, 239 tools and 52 categories" }],
+    render: (data) => <Constellation tools={data.tools} groups={data.groups} />,
+  },
+  {
+    slug: "typing",
+    name: "Type the toolbox",
+    blurb: "A typing test written out of our own tool descriptions",
+    note:
+      "The corpus is the site: every line is a real sentence from a real entry, and the entry is only named once you have typed it, so you cannot race through without reading. Live words a minute and first-attempt accuracy — backspacing fixes the line but not the score — and your best is kept in this browser. Tab for another line.",
+    credits: [{ label: "corpus: our own write-ups" }],
+    render: (data) => <TypingRace lines={data.lines} />,
+  },
+  {
+    slug: "ship-it",
+    name: "Ship It",
+    blurb: "Breakout, where the bricks are tools off the list",
+    note:
+      "Every brick is a real tool, tinted by its area, and knocking one out ships it. Three attempts, the ball speeds up with every brick, and where it lands on the paddle steers it. The only interesting line in it is the one that moves the ball in substeps of four pixels rather than one jump a frame — at 700 pixels a second a single step is wider than a brick and it tunnels straight through.",
+    credits: [{ label: "bricks: 239 tools" }, { label: "no useful purpose whatsoever" }],
+    render: (data) => <ShipIt tools={data.tools} />,
+  },
+  {
+    slug: "ascii-mirror",
+    name: "ASCII mirror",
+    blurb: "Your own face in the mono font, nothing leaving the browser",
+    note:
+      "The camera frame is drawn into an offscreen canvas one pixel per character — the browser's own downscaler does the averaging — and each row is painted as a single string, because a monospace row aligns itself and nine thousand fillText calls a frame does not. Rec. 601 luma picks the glyph. It asks before it opens the camera, keeps nothing, uploads nothing, and stops the stream the moment you leave.",
+    credits: [{ label: "your camera, your browser, nowhere else" }],
+    render: () => <AsciiMirror />,
+  },
+  {
+    slug: "poster-press",
+    name: "Poster press",
+    blurb: "Any tool on the list, printed as a poster you can keep",
+    note:
+      "Four Swiss grids, a colour taken from the tool's own area, and every word on the sheet — the sentence, the price, the verdict, the domain — is what the entry actually says. It draws at 1600 by 2400 into an offscreen canvas and scales that down for the screen, so the PNG it hands you is a real poster rather than a screenshot of one. It waits for the display serif to load before drawing, because the first draw in Georgia looks like a different design.",
+    credits: [{ label: "type: Playfair Display and JetBrains Mono" }],
+    render: (data) => <PosterPress posters={data.posters} />,
+  },
+];
