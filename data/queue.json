@@ -1,155 +1,98 @@
 {
   "$comment": "Written by scripts/discover.mjs. Candidates only — nothing here has been read. scripts/assess.mjs turns these into proposals.",
-  "generatedAt": "2026-11-30T20:05:46.386Z",
+  "generatedAt": "2026-12-07T20:39:46.573Z",
   "counts": {
-    "collected": 1248,
-    "queued": 653,
+    "collected": 1251,
+    "queued": 665,
     "dropped": {
-      "alreadyKnown": 573,
-      "duplicate": 6,
+      "alreadyKnown": 565,
+      "duplicate": 5,
       "dead": 16
     }
   },
   "entries": [
     {
-      "url": "https://gsap.com",
-      "name": "GSAP",
-      "source": "github",
-      "sourceCategory": "GitHub / svg",
-      "claim": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.",
-      "signal": 4
-    },
-    {
-      "url": "https://sansan0.github.io/TrendRadar/",
-      "name": "TrendRadar",
-      "source": "github",
-      "sourceCategory": "GitHub / mcp-server",
-      "claim": "⭐AI-driven public opinion & trend monitor with multi-platform aggregation, RSS, web search, MCP & smart alerts.🎯 告别信息过载，你的 AI     舆情监控助手与热点筛选工具！聚合多平台热点 + RSS 订阅 + 定时联网搜索，支持关键词与 AI 智能筛选。AI 翻译 + AI 分析简报直推手机，支持接入 MCP     架构，赋能 AI 自然语言对话分析、实时检索、情感洞察与趋势预测。支持 Docker，数据本地/云端自持。集成微信/飞书/钉钉/Telegram/邮件/ntfy/Bark/Slack     等渠道智能推送。",
-      "signal": 4
-    },
-    {
-      "url": "https://bafle.app/",
-      "name": "Bafle",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Bafle – A music player built with Effect UI",
+      "url": "https://antigravity.google/",
+      "name": "antigravity.google",
+      "source": "designengineer",
+      "sourceCategory": "Design engineering",
       "signal": 3
     },
     {
-      "url": "https://cdxengine.com/booster_en",
-      "name": "CDX Code Booster",
+      "url": "https://github.com/magpiedb/magpie",
+      "name": "github.com",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: CDX Code Booster – Cut Claude Code and Cursor Token Burn via AST/MCP",
+      "claim": "Show HN: Magpie, an open-source trace database for AI agents in Rust",
       "signal": 3
     },
     {
-      "url": "https://kantahayashiai.github.io/posts/climblab-ja-and-climbmix-ja/",
-      "name": "ClimbLab-Ja and ClimbMix-Ja",
+      "url": "https://github.com/CybeDefend/cybedefend",
+      "name": "github.com",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: ClimbLab-Ja and ClimbMix-Ja: Japanese LLM Pretraining Datasets",
+      "claim": "Show HN: Make your coding agent prove every security bug with a failing test",
       "signal": 3
     },
     {
-      "url": "https://github.com/vicotrbb/cubebot",
-      "name": "Cubebot",
+      "url": "https://github.com/asakin/pi-tva-toolbox",
+      "name": "github.com",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: Cubebot – self-hosted AI agents with their own memory and computer",
+      "claim": "Show HN: Session tree toolbox for the Pi Coding Agent",
       "signal": 3
     },
     {
-      "url": "https://github.com/fballiano/drivecraft",
-      "name": "DriveCraft",
+      "url": "https://kerfcss.dev/",
+      "name": "Kerf",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: DriveCraft – an open-source client for OneDrive, Dropbox, Mega, iCloud",
+      "claim": "Show HN: Kerf – a CSS framework that fails the build on accessibility errors",
       "signal": 3
     },
     {
-      "url": "https://gh-stats.com/",
-      "name": "gh-stats",
+      "url": "https://www.malveon.com",
+      "name": "Malveon",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: gh-stats – one self-hostable SVG card for a GitHub profile README",
+      "claim": "Show HN: Malveon – Catch what your coding agent broke or added without asking",
       "signal": 3
     },
     {
-      "url": "https://git-star-ranking.com/",
-      "name": "git-star-ranking.com",
+      "url": "https://motion3d.dev/mcp/",
+      "name": "Motion3D",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: Leaderboard of the most popular open-source developers and projects",
+      "claim": "Show HN: Motion3D – 9 MIT WebGL2/Three.js Blocks and HTML-to-MP4 Skills via MCP",
       "signal": 3
     },
     {
-      "url": "https://chauhankiran.blogspot.com/p/kavtaut.html",
-      "name": "Kavtaut",
+      "url": "https://github.com/Yazeedx0/qa-superteam",
+      "name": "QA Superteam",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: Kavtaut – Locally Only GUI API Client",
+      "claim": "Show HN: QA Superteam – Open-source QA skills for AI coding agents",
       "signal": 3
     },
     {
-      "url": "https://github.com/diffen/mash-harness",
-      "name": "Mash",
+      "url": "https://github.com/ccalabro/readyrepo",
+      "name": "Readyrepo",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: Mash – Pair programming for AI agents",
+      "claim": "Show HN: Readyrepo – Check if your repo is ready for AI coding agents",
       "signal": 3
     },
     {
-      "url": "https://superintelligence-plugins.com/",
-      "name": "superintelligence-plugins.com",
+      "url": "https://rudderwp.com/",
+      "name": "RudderWP",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: Rankings of MCP servers and agent plugins from what developers say",
+      "claim": "Show HN: RudderWP – AI agents in wp-admin with Remote MCP and write approvals",
       "signal": 3
-    },
-    {
-      "url": "https://symphony.stavros.io",
-      "name": "Symphony",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Symphony – sandboxed coding agents you manage like tickets",
-      "signal": 3
-    },
-    {
-      "url": "https://github.com/francozanardi/tscaps",
-      "name": "Tscaps",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Tscaps – Yet another browser video editor (HTML/CSS, WebCodecs, MCP)",
-      "signal": 3
-    },
-    {
-      "url": "https://www.instagram.com/charles.unemployed/",
-      "name": "charles-skills",
-      "source": "github",
-      "sourceCategory": "GitHub / design-engineering",
-      "claim": "Skills for Claude Code and Codex: design craft, reel editing, quality-of-life helpers, and every skill from my reels",
-      "signal": 2
-    },
-    {
-      "url": "https://react-colorful.com",
-      "name": "react-colorful",
-      "source": "github",
-      "sourceCategory": "GitHub / react-component",
-      "claim": "🎨 A tiny (3,1 KB) color picker component for React and Preact apps",
-      "signal": 2
     },
     {
       "url": "https://toolfolio.com/tools/1of10",
       "name": "1of10",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
-      "signal": 1
-    },
-    {
-      "url": "https://toolfolio.com/tools/21st-dev",
-      "name": "21st dev",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
@@ -174,6 +117,22 @@
     {
       "url": "https://toolfolio.com/tools/adfolio-design",
       "name": "adfolio design",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://toolfolio.com/tools/adobe-firefly",
+      "name": "adobe firefly",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://toolfolio.com/tools/adobe-photoshop",
+      "name": "adobe photoshop",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
@@ -220,11 +179,11 @@
       "signal": 1
     },
     {
-      "url": "https://toolfolio.com/tools/alcove",
-      "name": "alcove",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
+      "url": "https://aice-x.com/",
+      "name": "Aice-x",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Aice-x – Private web hosting where your AI agents publish plain HTML",
       "signal": 1
     },
     {
@@ -396,16 +355,16 @@
       "signal": 1
     },
     {
-      "url": "https://takeitapart.app/",
-      "name": "Bento",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Bento – Run coding lessons and take apart GitHub repos",
+      "url": "https://toolfolio.com/tools/bg0",
+      "name": "bg0",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
       "signal": 1
     },
     {
-      "url": "https://toolfolio.com/tools/bg0",
-      "name": "bg0",
+      "url": "https://toolfolio.com/tools/blackbox-ai",
+      "name": "blackbox ai",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
@@ -417,14 +376,6 @@
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
-      "signal": 1
-    },
-    {
-      "url": "https://blueping.dev/",
-      "name": "blueping.dev",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Secure email infra for AI agents",
       "signal": 1
     },
     {
@@ -468,6 +419,14 @@
       "signal": 1
     },
     {
+      "url": "https://toolfolio.com/tools/brandmark",
+      "name": "brandmark",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/brave-browser",
       "name": "brave browser",
       "source": "toolfolio",
@@ -486,6 +445,14 @@
     {
       "url": "https://toolfolio.com/tools/candor",
       "name": "candor",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://toolfolio.com/tools/canva",
+      "name": "canva",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
@@ -524,14 +491,6 @@
       "signal": 1
     },
     {
-      "url": "https://toolfolio.com/tools/chorus",
-      "name": "chorus",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/claude",
       "name": "claude",
       "source": "toolfolio",
@@ -548,6 +507,14 @@
       "signal": 1
     },
     {
+      "url": "https://github.com/chapati23/claude-context-breakdown/",
+      "name": "Claude Context Breakdown",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Claude Context Breakdown – /context on steroids",
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/clicks-page",
       "name": "clicks page",
       "source": "toolfolio",
@@ -558,14 +525,6 @@
     {
       "url": "https://toolfolio.com/tools/cloudflare",
       "name": "cloudflare",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
-      "signal": 1
-    },
-    {
-      "url": "https://toolfolio.com/tools/cluely",
-      "name": "cluely",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
@@ -708,14 +667,6 @@
       "signal": 1
     },
     {
-      "url": "https://toolfolio.com/tools/creen-ai",
-      "name": "creen ai",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/crest-browser",
       "name": "crest browser",
       "source": "toolfolio",
@@ -732,11 +683,11 @@
       "signal": 1
     },
     {
-      "url": "https://github.com/CybeDefend/cybedefend",
-      "name": "CybeDefend",
+      "url": "https://phaseup.itch.io/cyclis",
+      "name": "Cyclis, Tetris in a Circle",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: CybeDefend – Open-source Snyk alternative",
+      "claim": "Show HN: Cyclis, Tetris in a Circle",
       "signal": 1
     },
     {
@@ -795,14 +746,6 @@
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
-      "signal": 1
-    },
-    {
-      "url": "https://devicedaw.github.io/",
-      "name": "devicedaw.github.io",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Device, a free open-source DAW for Mac, Windows and Linux",
       "signal": 1
     },
     {
@@ -954,11 +897,11 @@
       "signal": 1
     },
     {
-      "url": "https://think-twice.me/public/rely/",
-      "name": "Factorio but with Unreliable Components",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Factorio but with Unreliable Components",
+      "url": "https://toolfolio.com/tools/everygen",
+      "name": "everygen",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
       "signal": 1
     },
     {
@@ -970,19 +913,35 @@
       "signal": 1
     },
     {
-      "url": "https://github.com/hazemdawahi/fewer",
-      "name": "Fewer",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Fewer – I cut 86% of Claude Code tokens with the same answers",
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/firecrawl",
       "name": "firecrawl",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://fireflyk64.github.io/tv/",
+      "name": "fireflyk64.github.io",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: 4-player co-op for 1995's Terminal Velocity, playable in the browser",
+      "signal": 1
+    },
+    {
+      "url": "https://toolfolio.com/tools/fireworth",
+      "name": "fireworth",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://firstthree.app/",
+      "name": "FirstThree",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: FirstThree – Turn an app idea into the first 3 prompts for AI builders",
       "signal": 1
     },
     {
@@ -1078,19 +1037,19 @@
       "signal": 1
     },
     {
+      "url": "https://agenticweb.tools/",
+      "name": "Free tools for AI agents",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Free tools for AI agents–polls, sealed bids, time capsules, and more",
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/freepik",
       "name": "freepik",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
-      "signal": 1
-    },
-    {
-      "url": "https://github.com/fusepin/fusepin",
-      "name": "Fusepin",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Fusepin – Adversarial detonation harness for agentic CI/CD (MIT)",
       "signal": 1
     },
     {
@@ -1144,14 +1103,6 @@
       "signal": 1
     },
     {
-      "url": "https://github.com/limacca1978/gh-contrib-report",
-      "name": "Gh-Contrib-Report",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Gh-Contrib-Report – CLI and GitHub Action for Markdown/PDF Reports",
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/giga-ai",
       "name": "giga ai",
       "source": "toolfolio",
@@ -1160,35 +1111,67 @@
       "signal": 1
     },
     {
-      "url": "https://github.com/fixed-width/glass",
+      "url": "https://github.com/test-zeus-ai/testzeus-hearth",
       "name": "github.com",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: Glass MCP 2.0, with headless support for all platforms",
+      "claim": "Show HN: Hearth, an open-source browser and device farm for Kubernetes",
       "signal": 1
     },
     {
-      "url": "https://github.com/fredericgermain/terraform-provider-skyhub",
+      "url": "https://github.com/https-shubhamsahu/claude-16gb",
       "name": "github.com",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: Terraform provider for my UK ISP's home router (Sky Hub, no API)",
+      "claim": "Show HN: Claude-16gb, run several Claude Code sessions on a 16 GB Linux laptop",
       "signal": 1
     },
     {
-      "url": "https://github.com/anguoyang/rk-bench",
+      "url": "https://github.com/youdotcom-oss/liveqa-evals",
       "name": "github.com",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: Vendors won't publish LLM speeds for edge chips – I measured 5 models",
+      "claim": "Show HN: LiveQA, a daily QA benchmark LLMs can't answer from memory",
       "signal": 1
     },
     {
-      "url": "https://gitto.app/",
-      "name": "gitto.app",
+      "url": "https://github.com/dragonflydb/redis-audit-skill",
+      "name": "github.com",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: Gitto. A desktop Git client in Rust, with repos over SSH",
+      "claim": "Show HN: A safer way to let agents audit your Redis/Valkey",
+      "signal": 1
+    },
+    {
+      "url": "https://github.com/speakrail/speakrail",
+      "name": "github.com",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: I turned Qwen into an interactive voice agent",
+      "signal": 1
+    },
+    {
+      "url": "https://github.com/dmonizer/llm-consolidated-memory",
+      "name": "github.com",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Simple consolidated SQLite backed \"memory\" for multiple LLM harnesses",
+      "signal": 1
+    },
+    {
+      "url": "https://github.com/Leftoff/leftoff",
+      "name": "github.com",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Leftoff, repo notes that Claude Code and Cursor read on start",
+      "signal": 1
+    },
+    {
+      "url": "https://github.com/AppFactoryGB/appfactory-research",
+      "name": "github.com",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Free MCP server that scores iOS app ideas with live App Store data",
       "signal": 1
     },
     {
@@ -1314,6 +1297,14 @@
       "signal": 1
     },
     {
+      "url": "https://toolfolio.com/tools/hailuo-ai",
+      "name": "hailuo ai",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/hano",
       "name": "hano",
       "source": "toolfolio",
@@ -1348,22 +1339,6 @@
       "signal": 1
     },
     {
-      "url": "https://github.com/federicolucca/hexfolk",
-      "name": "Hexfolk",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Hexfolk – a deterministic hex strategy game for benchmarking AI agents",
-      "signal": 1
-    },
-    {
-      "url": "https://toolfolio.com/tools/heyclicky",
-      "name": "heyclicky",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/heygen",
       "name": "heygen",
       "source": "toolfolio",
@@ -1385,14 +1360,6 @@
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
-      "signal": 1
-    },
-    {
-      "url": "https://github.com/treeol/hisn",
-      "name": "Hisn (fortress)",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Hisn (fortress) – a rootless, daemonless sandbox for harness agents",
       "signal": 1
     },
     {
@@ -1424,6 +1391,14 @@
     {
       "url": "https://toolfolio.com/tools/hugeicons",
       "name": "hugeicons",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://toolfolio.com/tools/hugging-face",
+      "name": "hugging face",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
@@ -1468,14 +1443,6 @@
       "signal": 1
     },
     {
-      "url": "https://github.com/massdriver-cloud/iac-bench",
-      "name": "Iac-bench",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Iac-bench – a benchmarking framework for LLMs on OpenTofu generation",
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/icoon-co",
       "name": "icoon co",
       "source": "toolfolio",
@@ -1508,11 +1475,27 @@
       "signal": 1
     },
     {
+      "url": "https://toolfolio.com/tools/invideo-ai",
+      "name": "invideo ai",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/invisible-details",
       "name": "invisible details",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://isoboard.app/",
+      "name": "Isoboard",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Isoboard – Paste screenshots as editable text, tables and images",
       "signal": 1
     },
     {
@@ -1541,6 +1524,14 @@
       "claimedTier": "Freemium",
       "claim": "AI writing for academics",
       "linkCheck": "OK",
+      "signal": 1
+    },
+    {
+      "url": "https://toolfolio.com/tools/jitter",
+      "name": "jitter",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
       "signal": 1
     },
     {
@@ -1698,6 +1689,14 @@
       "signal": 1
     },
     {
+      "url": "https://toolfolio.com/tools/lets-enhance",
+      "name": "lets enhance",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
       "url": "https://lex.page",
       "name": "Lex",
       "source": "workbook",
@@ -1734,6 +1733,22 @@
       "signal": 1
     },
     {
+      "url": "https://toolfolio.com/tools/logo-diffusion",
+      "name": "logo diffusion",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://logo.im/",
+      "name": "logo.im",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Create Logo Designs as You Type",
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/logosystem",
       "name": "logosystem",
       "source": "toolfolio",
@@ -1752,6 +1767,14 @@
       "signal": 1
     },
     {
+      "url": "https://toolfolio.com/tools/looka",
+      "name": "looka",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/looq",
       "name": "looq",
       "source": "toolfolio",
@@ -1762,6 +1785,14 @@
     {
       "url": "https://toolfolio.com/tools/lorka-ai",
       "name": "lorka ai",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://toolfolio.com/tools/lottielab",
+      "name": "lottielab",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
@@ -1788,14 +1819,6 @@
     {
       "url": "https://toolfolio.com/tools/magic-pattern",
       "name": "magic pattern",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
-      "signal": 1
-    },
-    {
-      "url": "https://toolfolio.com/tools/magicpath",
-      "name": "magicpath",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
@@ -1839,6 +1862,14 @@
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://github.com/csa7mdm/maqam-pulse",
+      "name": "Maqam Pulse",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Maqam Pulse – 801 KB zero-crate Rust Win11 widget and WASAPI spectrum",
       "signal": 1
     },
     {
@@ -1982,6 +2013,14 @@
       "signal": 1
     },
     {
+      "url": "https://theoma.ai",
+      "name": "Multiplayer AI",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Multiplayer AI: Agents that sits in channels and get operated by team",
+      "signal": 1
+    },
+    {
       "url": "https://murf.ai",
       "name": "Murf",
       "source": "workbook",
@@ -2018,6 +2057,14 @@
       "signal": 1
     },
     {
+      "url": "https://github.com/wiremangr/NativeTerm",
+      "name": "NativeTerm",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: NativeTerm – A lightweight native macOS terminal with SSH and SFTP",
+      "signal": 1
+    },
+    {
       "url": "https://naturalreaders.com",
       "name": "NaturalReader",
       "source": "workbook",
@@ -2044,14 +2091,6 @@
       "signal": 1
     },
     {
-      "url": "https://nexapilot.xyz/tools/payment-reminder-generator",
-      "name": "nexapilot.xyz",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Free browser-only overdue invoice reminder generator (no signup)",
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/nexlev",
       "name": "nexlev",
       "source": "toolfolio",
@@ -2062,6 +2101,22 @@
     {
       "url": "https://toolfolio.com/tools/nick-launches",
       "name": "nick launches",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://toolfolio.com/tools/notebook-lm",
+      "name": "notebook lm",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://toolfolio.com/tools/notegpt",
+      "name": "notegpt",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
@@ -2091,6 +2146,14 @@
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://onlinecompiler.io/docs",
+      "name": "onlinecompiler.io",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Onlinecompiler.io, an API that runs and judges code in 46 languages",
       "signal": 1
     },
     {
@@ -2254,22 +2317,6 @@
       "signal": 1
     },
     {
-      "url": "https://toolfolio.com/tools/photopea",
-      "name": "photopea",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
-      "signal": 1
-    },
-    {
-      "url": "https://toolfolio.com/tools/pi",
-      "name": "pi",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/picker-design",
       "name": "picker design",
       "source": "toolfolio",
@@ -2278,8 +2325,8 @@
       "signal": 1
     },
     {
-      "url": "https://toolfolio.com/tools/pikzels",
-      "name": "pikzels",
+      "url": "https://toolfolio.com/tools/pika",
+      "name": "pika",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
@@ -2302,19 +2349,27 @@
       "signal": 1
     },
     {
+      "url": "https://planport.online",
+      "name": "Planport",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Planport – Let web apps run on your own Claude plan",
+      "signal": 1
+    },
+    {
+      "url": "https://github.com/sandover/plasmite",
+      "name": "Plasmite 2.0",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Plasmite 2.0 – Schemaless IPC for agent swarms and small devices",
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/playphrase-me",
       "name": "playphrase me",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
-      "signal": 1
-    },
-    {
-      "url": "https://github.com/dualverse-ai/pocketrl",
-      "name": "PocketRL",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: PocketRL – Train a 7B LLM with RL on one RTX 5090 for $4.71",
       "signal": 1
     },
     {
@@ -2325,6 +2380,14 @@
       "claimedTier": "Freemium",
       "claim": "AI podcast recording studio",
       "linkCheck": "OK",
+      "signal": 1
+    },
+    {
+      "url": "https://github.com/chaosprint/podwire",
+      "name": "Podwire",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Podwire – help local agents connect Colab/pod easier with E2EE",
       "signal": 1
     },
     {
@@ -2344,11 +2407,11 @@
       "signal": 1
     },
     {
-      "url": "https://github.com/Mirantis/prism",
-      "name": "Prism",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Prism – open-source, Rust-based alternative for Grok Bot/OpenClaw",
+      "url": "https://toolfolio.com/tools/printful",
+      "name": "printful",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
       "signal": 1
     },
     {
@@ -2386,14 +2449,6 @@
       "signal": 1
     },
     {
-      "url": "https://public.aviran.dev/sign-in",
-      "name": "public.aviran.dev",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Aviran - Turn client docs and calls into integration plans for FDEs",
-      "signal": 1
-    },
-    {
       "url": "https://quillbot.com",
       "name": "QuillBot",
       "source": "workbook",
@@ -2409,6 +2464,22 @@
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://radarbg.com/x402",
+      "name": "radarbg.com",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Pay-per-call B2B/dev APIs over HTTP 402 (x402), $0.001–$0.005/call",
+      "signal": 1
+    },
+    {
+      "url": "https://github.com/loopgain-ai/railspec",
+      "name": "RailSpec",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: RailSpec – Executable intent.yaml specs and guardrails for AI agents",
       "signal": 1
     },
     {
@@ -2534,6 +2605,14 @@
       "signal": 1
     },
     {
+      "url": "https://github.com/Capybara-Consulting/say-my-name",
+      "name": "Say My Name",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Say My Name – talk to your terminal, you still press Enter",
+      "signal": 1
+    },
+    {
       "url": "https://scholarcy.com",
       "name": "Scholarcy",
       "source": "workbook",
@@ -2541,6 +2620,14 @@
       "claimedTier": "Freemium",
       "claim": "Summarize research papers",
       "linkCheck": "Blocked bot check (likely OK)",
+      "signal": 1
+    },
+    {
+      "url": "https://screenisland.com/shoe/",
+      "name": "screenisland.com",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Shoe. The Persistent Terminal for Mac",
       "signal": 1
     },
     {
@@ -2627,6 +2714,14 @@
       "claimedTier": "Freemium",
       "claim": "AI music generation",
       "linkCheck": "OK",
+      "signal": 1
+    },
+    {
+      "url": "https://toolfolio.com/tools/sora",
+      "name": "sora",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
       "signal": 1
     },
     {
@@ -2870,6 +2965,14 @@
       "signal": 1
     },
     {
+      "url": "https://theresetwars.com/",
+      "name": "theresetwars.com",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: The Reset Wars (Tracking Codex, Antigravity, and Claude Code Resets)",
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/thumbsy",
       "name": "thumbsy",
       "source": "toolfolio",
@@ -2910,14 +3013,6 @@
       "signal": 1
     },
     {
-      "url": "https://toots.github.io/shine/",
-      "name": "toots.github.io",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Shine fixed-point MP3 encoder feat. LLM-extracted psychoacoustic model",
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/tradebreath",
       "name": "tradebreath",
       "source": "toolfolio",
@@ -2934,14 +3029,6 @@
       "signal": 1
     },
     {
-      "url": "https://github.com/vthottempudi1/TrialTrace",
-      "name": "TrialTrace",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: TrialTrace: AI-Powered Evidence Review for Clinical Trial Outcomes",
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/try-oc-maker",
       "name": "try oc maker",
       "source": "toolfolio",
@@ -2955,6 +3042,14 @@
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://twitter.com/0xca0a/status/2129957800721986041",
+      "name": "twitter.com",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Automation, chat, code and now design in Pine",
       "signal": 1
     },
     {
@@ -3014,14 +3109,6 @@
       "signal": 1
     },
     {
-      "url": "https://github.com/AntonioCardenas/unmistakable",
-      "name": "Unmistakable",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Unmistakable – Offline SARIF scanner and skill to stop \"AI slop\" UIs",
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/upstash",
       "name": "upstash",
       "source": "toolfolio",
@@ -3062,14 +3149,6 @@
       "signal": 1
     },
     {
-      "url": "https://vexflow.com",
-      "name": "VexFlow 5.11 released",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: VexFlow 5.11 released – Music notation rendering API",
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/vibecode",
       "name": "vibecode",
       "source": "toolfolio",
@@ -3094,24 +3173,8 @@
       "signal": 1
     },
     {
-      "url": "https://toolfolio.com/tools/viktor",
-      "name": "viktor",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
-      "signal": 1
-    },
-    {
       "url": "https://toolfolio.com/tools/viktor-1",
       "name": "viktor 1",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
-      "signal": 1
-    },
-    {
-      "url": "https://toolfolio.com/tools/vivaldi-browser",
-      "name": "vivaldi browser",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
@@ -3146,6 +3209,22 @@
       "signal": 1
     },
     {
+      "url": "https://toolfolio.com/tools/wan",
+      "name": "wan",
+      "source": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "needsResolve": true,
+      "signal": 1
+    },
+    {
+      "url": "https://waterfall.ashfn.com",
+      "name": "waterfall.ashfn.com",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Painting pictures in Chrome DevTools' network tab",
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/wellmade",
       "name": "wellmade",
       "source": "toolfolio",
@@ -3164,6 +3243,14 @@
       "signal": 1
     },
     {
+      "url": "https://github.com/rmoriz/whois",
+      "name": "Whois Client with RDAP Support",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Whois Client with RDAP Support",
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/windsurf-editor",
       "name": "windsurf editor",
       "source": "toolfolio",
@@ -3172,11 +3259,11 @@
       "signal": 1
     },
     {
-      "url": "https://withfudge.com/tools/similar-font-finder",
-      "name": "withfudge.com",
+      "url": "https://word-of-model.com/",
+      "name": "word-of-model.com",
       "source": "show-hn",
       "sourceCategory": "Show HN",
-      "claim": "Show HN: Find similar fonts by comparing glyph shapes",
+      "claim": "Show HN: Word of Model, a review site for agents",
       "signal": 1
     },
     {
@@ -3258,19 +3345,27 @@
       "signal": 1
     },
     {
+      "url": "https://github.com/ayushh0110/Weight-Space-Repair",
+      "name": "Wsr",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Wsr – an agent edits model weights, and a judge decides if it ships",
+      "signal": 1
+    },
+    {
+      "url": "https://xenoncode.net",
+      "name": "XenonCode",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: XenonCode – the 20D vectoring vibe terminal that reads your vibe",
+      "signal": 1
+    },
+    {
       "url": "https://toolfolio.com/tools/yab-browser",
       "name": "yab browser",
       "source": "toolfolio",
       "sourceCategory": "Directory listing",
       "needsResolve": true,
-      "signal": 1
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=D9kGSuBCQdQ",
-      "name": "youtube.com",
-      "source": "show-hn",
-      "sourceCategory": "Show HN",
-      "claim": "Show HN: Color TV from almost any microcontroller [video]",
       "signal": 1
     },
     {
@@ -3298,11 +3393,11 @@
       "signal": 1
     },
     {
-      "url": "https://toolfolio.com/tools/zen-browser",
-      "name": "zen browser",
-      "source": "toolfolio",
-      "sourceCategory": "Directory listing",
-      "needsResolve": true,
+      "url": "https://github.com/gabrieljoel/gabezen-board",
+      "name": "Zenboard",
+      "source": "show-hn",
+      "sourceCategory": "Show HN",
+      "claim": "Show HN: Zenboard – A Kanban board that turns Claude Code sessions into cards",
       "signal": 1
     },
     {

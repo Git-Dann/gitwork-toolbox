@@ -47802,6 +47802,2011 @@
       "repo": null,
       "status": "pending",
       "assessedAt": "2026-11-30T20:05:54.445Z"
+    },
+    {
+      "url": "https://antigravity.google/",
+      "host": "antigravity.google",
+      "name": "antigravity.google",
+      "discoveredVia": "designengineer",
+      "sourceCategory": "Design engineering",
+      "kindHint": "tool",
+      "signal": 3,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://antigravity.google/",
+        "finalUrl": "https://antigravity.google/",
+        "status": 200,
+        "reachable": true,
+        "title": "Google Antigravity",
+        "description": "Experience liftoff with the next-gen agent platform",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$0/mo",
+            "context": "Quota and credits Workspace accounts Enterprise setup Generally available For individuals $0/month Experience Antigravity without a subscription plan Get started Plan includes: Acc"
+          },
+          {
+            "figure": "$30",
+            "context": "ricing Available to eligible Gemini Enterprise customers: Standard/Plus plans starting at $30 USD per seat per month Pay-as-you-go plan with $0 seat fee and consumption-based prici"
+          },
+          {
+            "figure": "$0",
+            "context": "omers: Standard/Plus plans starting at $30 USD per seat per month Pay-as-you-go plan with $0 seat fee and consumption-based pricing Key benefits: Access under Google Cloud Terms of"
+          },
+          {
+            "figure": "$10/mo",
+            "context": "ls are enabled by default in Gemini Enterprise and draw from pooled edition seat credits ($10/month Standard, $15/month Plus) or pay-as-you-go billing. 5 Third-party partner models"
+          },
+          {
+            "figure": "$15/mo",
+            "context": "fault in Gemini Enterprise and draw from pooled edition seat credits ($10/month Standard, $15/month Plus) or pay-as-you-go billing. 5 Third-party partner models require administrat"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": null,
+        "body": "Google Antigravity all) --> Copy logo as SVG Copied! Press guidelines Products Use cases Pricing Enterprise Resources Open web app Web app Download Open web app Web app EN English (United States) Bahasa Indonesia (Indonesia) Deutsch (Deutschland) English (Canada) English (United Kingdom) Español (España) Español (México) Français (France) Italiano (Italia) Polski (Polska) Português (Brasil) हिन्दी (भारत) ไทย (ประเทศไทย) 日本語 (日本) 简体中文 (中国) 繁體中文 (台灣) 한국어 (대한민국) Explore our next generation products See overview Products Antigravity App Antigravity extensions Antigravity CLI Antigravity IDE Antigravity SDK Built for developers and teams in the agent-first era See overview Developer use cases Fro",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:47.176Z"
+    },
+    {
+      "url": "https://github.com/magpiedb/magpie",
+      "host": "github.com",
+      "name": "github.com",
+      "discoveredVia": "show-hn",
+      "sourceCategory": "Show HN",
+      "kindHint": "tool",
+      "signal": 3,
+      "claim": "Show HN: Magpie, an open-source trace database for AI agents in Rust",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://github.com/magpiedb/magpie",
+        "finalUrl": "https://github.com/magpiedb/magpie",
+        "status": 200,
+        "reachable": true,
+        "title": "GitHub - magpiedb/magpie: The open-source trace store for AI agents: full-text search, whole-trace queries and token and cost sums in one Rust engine. A library or one OpenTelemetry server. · GitHub",
+        "description": "The open-source trace store for AI agents: full-text search, whole-trace queries and token and cost sums in one Rust engine. A library or one OpenTelemetry server. - magpiedb/magpie",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$ 0",
+            "context": "y. Start free for 30 days Compare plans Free The basics for individuals and organizations $ 0 USD Create a free organization Includes: Unlimited public/private repositories Dependa"
+          },
+          {
+            "figure": "$ 4",
+            "context": "ode anywhere on any device. Team Advanced collaboration for individuals and organizations $ 4 USD per user / month Continue with Team Everything from Free, plus: Access to GitHub C"
+          },
+          {
+            "figure": "$ 21",
+            "context": "h automated triage rules. Enterprise AI-powered development, governed at enterprise scale $ 21 USD per user / month Start a free trial Contact Sales GitHub Enterprise now includes "
+          },
+          {
+            "figure": "$0.18",
+            "context": "ind and fix vulnerabilities and leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copil"
+          },
+          {
+            "figure": "$0.07",
+            "context": "d leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copilot agent workflows in isolated"
+          },
+          {
+            "figure": "$5",
+            "context": "ows in isolated, resumable cloud environments. See pricing details Git Large File Storage $5 per month for 50 GB bandwidth and 50 GB of storage. Learn more GitHub Code Quality Fix "
+          },
+          {
+            "figure": "$0",
+            "context": ", etc. Free hours are assigned to personal accounts, rather than free organizations. Free $0 spend limit With policies and controls Team Ability to increase spend limit Enterprise "
+          },
+          {
+            "figure": "$4",
+            "context": " you control – including making changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Track bugs, enhancements, and other"
+          },
+          {
+            "figure": "$21",
+            "context": "ng changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Track bugs, enhancements, and other requests, prioritize work, a"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": "Apache-2.0",
+        "body": "GitHub - magpiedb/magpie: The open-source trace store for AI agents: full-text search, whole-trace queries and token and cost sums in one Rust engine. A library or one OpenTelemetry server. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications ",
+        "openSource": true
+      },
+      "repo": {
+        "status": 200,
+        "fullName": "magpiedb/magpie",
+        "stars": 3,
+        "licence": "Apache-2.0",
+        "pushedAt": "2026-12-07T08:06:52Z",
+        "archived": false,
+        "description": "The open-source trace store for AI agents: full-text search, whole-trace queries and token and cost sums in one Rust engine. A library or one OpenTelemetry server."
+      },
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:47.614Z"
+    },
+    {
+      "url": "https://github.com/CybeDefend/cybedefend",
+      "host": "github.com",
+      "name": "github.com",
+      "discoveredVia": "show-hn",
+      "sourceCategory": "Show HN",
+      "kindHint": "tool",
+      "signal": 3,
+      "claim": "Show HN: Make your coding agent prove every security bug with a failing test",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://github.com/CybeDefend/cybedefend",
+        "finalUrl": "https://github.com/CybeDefend/cybedefend",
+        "status": 200,
+        "reachable": true,
+        "title": "GitHub - CybeDefend/cybedefend: Agentic ASPM, the open source Snyk alternative. A full security audit in one command · GitHub",
+        "description": "Agentic ASPM, the open source Snyk alternative. A full security audit in one command - CybeDefend/cybedefend",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$ 0",
+            "context": "y. Start free for 30 days Compare plans Free The basics for individuals and organizations $ 0 USD Create a free organization Includes: Unlimited public/private repositories Dependa"
+          },
+          {
+            "figure": "$ 4",
+            "context": "ode anywhere on any device. Team Advanced collaboration for individuals and organizations $ 4 USD per user / month Continue with Team Everything from Free, plus: Access to GitHub C"
+          },
+          {
+            "figure": "$ 21",
+            "context": "h automated triage rules. Enterprise AI-powered development, governed at enterprise scale $ 21 USD per user / month Start a free trial Contact Sales GitHub Enterprise now includes "
+          },
+          {
+            "figure": "$0.18",
+            "context": "ind and fix vulnerabilities and leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copil"
+          },
+          {
+            "figure": "$0.07",
+            "context": "d leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copilot agent workflows in isolated"
+          },
+          {
+            "figure": "$5",
+            "context": "ows in isolated, resumable cloud environments. See pricing details Git Large File Storage $5 per month for 50 GB bandwidth and 50 GB of storage. Learn more GitHub Code Quality Fix "
+          },
+          {
+            "figure": "$0",
+            "context": ", etc. Free hours are assigned to personal accounts, rather than free organizations. Free $0 spend limit With policies and controls Team Ability to increase spend limit Enterprise "
+          },
+          {
+            "figure": "$4",
+            "context": " you control – including making changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Track bugs, enhancements, and other"
+          },
+          {
+            "figure": "$21",
+            "context": "ng changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Track bugs, enhancements, and other requests, prioritize work, a"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": "AGPL",
+        "body": "GitHub - CybeDefend/cybedefend: Agentic ASPM, the open source Snyk alternative. A full security audit in one command · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending ",
+        "openSource": true
+      },
+      "repo": {
+        "status": 200,
+        "fullName": "CybeDefend/cybedefend",
+        "stars": 489,
+        "licence": "AGPL-3.0",
+        "pushedAt": "2026-12-07T12:15:43Z",
+        "archived": false,
+        "description": "Agentic ASPM, the open source Snyk alternative. A full security audit in one command"
+      },
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:47.586Z"
+    },
+    {
+      "url": "https://github.com/asakin/pi-tva-toolbox",
+      "host": "github.com",
+      "name": "github.com",
+      "discoveredVia": "show-hn",
+      "sourceCategory": "Show HN",
+      "kindHint": "tool",
+      "signal": 3,
+      "claim": "Show HN: Session tree toolbox for the Pi Coding Agent",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://github.com/asakin/pi-tva-toolbox",
+        "finalUrl": "https://github.com/asakin/pi-tva-toolbox",
+        "status": 200,
+        "reachable": true,
+        "title": "GitHub - asakin/pi-tva-toolbox: Session-tree tools for pi, the terminal coding agent · GitHub",
+        "description": "Session-tree tools for pi, the terminal coding agent - asakin/pi-tva-toolbox",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$ 0",
+            "context": "y. Start free for 30 days Compare plans Free The basics for individuals and organizations $ 0 USD Create a free organization Includes: Unlimited public/private repositories Dependa"
+          },
+          {
+            "figure": "$ 4",
+            "context": "ode anywhere on any device. Team Advanced collaboration for individuals and organizations $ 4 USD per user / month Continue with Team Everything from Free, plus: Access to GitHub C"
+          },
+          {
+            "figure": "$ 21",
+            "context": "h automated triage rules. Enterprise AI-powered development, governed at enterprise scale $ 21 USD per user / month Start a free trial Contact Sales GitHub Enterprise now includes "
+          },
+          {
+            "figure": "$0.18",
+            "context": "ind and fix vulnerabilities and leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copil"
+          },
+          {
+            "figure": "$0.07",
+            "context": "d leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copilot agent workflows in isolated"
+          },
+          {
+            "figure": "$5",
+            "context": "ows in isolated, resumable cloud environments. See pricing details Git Large File Storage $5 per month for 50 GB bandwidth and 50 GB of storage. Learn more GitHub Code Quality Fix "
+          },
+          {
+            "figure": "$0",
+            "context": ", etc. Free hours are assigned to personal accounts, rather than free organizations. Free $0 spend limit With policies and controls Team Ability to increase spend limit Enterprise "
+          },
+          {
+            "figure": "$4",
+            "context": " you control – including making changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Track bugs, enhancements, and other"
+          },
+          {
+            "figure": "$21",
+            "context": "ng changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Track bugs, enhancements, and other requests, prioritize work, a"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": "MIT",
+        "body": "GitHub - asakin/pi-tva-toolbox: Session-tree tools for pi, the terminal coding agent · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer ",
+        "openSource": true
+      },
+      "repo": {
+        "status": 200,
+        "fullName": "asakin/pi-tva-toolbox",
+        "stars": 3,
+        "licence": "MIT",
+        "pushedAt": "2026-12-07T15:04:10Z",
+        "archived": false,
+        "description": "Session-tree tools for pi, the terminal coding agent"
+      },
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:47.549Z"
+    },
+    {
+      "url": "https://kerfcss.dev/",
+      "host": "kerfcss.dev",
+      "name": "Kerf",
+      "discoveredVia": "show-hn",
+      "sourceCategory": "Show HN",
+      "kindHint": "tool",
+      "signal": 3,
+      "claim": "Show HN: Kerf – a CSS framework that fails the build on accessibility errors",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://kerfcss.dev/",
+        "finalUrl": "https://kerfcss.dev/",
+        "status": 200,
+        "reachable": true,
+        "title": "Kerf: a CSS framework that checks your design system",
+        "description": "A CSS framework that checks your design system: the build fails on off-scale values, low contrast and missing labels, and ships only the CSS you use.",
+        "priceSource": "homepage",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": "MIT",
+        "body": "Kerf: a CSS framework that checks your design system Skip to content May we use Google Analytics cookies to see which pages people find useful? Without them, Google only gets anonymous counts with no cookies. Privacy Decline Accept kerf Menu Close Why Kerf Docs Playground Blog GitHub npm CSS that checks your design system. Style with words from your own design system. When something is off the system, the build stops and tells you the fix. Get started Try it in your browser Using an AI coding agent? Copy a prompt that sets Kerf up for you. New on the blog: AI writes your UI now. Nothing checks it. Write Build Check Words from your system, in s= : &lt;main s=\"pad 24 stack 16\"&gt; &lt;h1 s=\"3x",
+        "openSource": true
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:47.095Z"
+    },
+    {
+      "url": "https://www.malveon.com",
+      "host": "malveon.com",
+      "name": "Malveon",
+      "discoveredVia": "show-hn",
+      "sourceCategory": "Show HN",
+      "kindHint": "tool",
+      "signal": 3,
+      "claim": "Show HN: Malveon – Catch what your coding agent broke or added without asking",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.malveon.com",
+        "finalUrl": "https://www.malveon.com/",
+        "status": 200,
+        "reachable": true,
+        "title": "malveon: check your AI agent’s work against the code",
+        "description": "Your AI says it’s done. See what it actually did. malveon checks the code your AI just changed for broken imports, type errors and weakened tests. Free on your computer.",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": true,
+        "licence": "Apache-2.0",
+        "body": "malveon: check your AI agent’s work against the code How it works Docs Pricing FAQ GitHub MALVEON Try it free + + + + + Your AI says it’s done. See what it actually did. Malveon checks the code your AI just changed for broken imports, type errors, and weakened tests, free on your computer. Add your own API key to check it against your prompt and written rules too. Install Malveon See a real result Check my project free Run a check with no account or card. curl -fsSL https://get.malveon.com/install.sh | sh Copy Windows: irm https://get.malveon.com/install.ps1 | iex . Also on npm and in the VS Code, Cursor and Antigravity extension. Free and unlimited for local use. Terminal · orders-app ~/ord",
+        "openSource": true
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:47.101Z"
+    },
+    {
+      "url": "https://motion3d.dev/mcp/",
+      "host": "motion3d.dev",
+      "name": "Motion3D",
+      "discoveredVia": "show-hn",
+      "sourceCategory": "Show HN",
+      "kindHint": "tool",
+      "signal": 3,
+      "claim": "Show HN: Motion3D – 9 MIT WebGL2/Three.js Blocks and HTML-to-MP4 Skills via MCP",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://motion3d.dev/mcp/",
+        "finalUrl": "https://motion3d.dev/mcp/",
+        "status": 200,
+        "reachable": true,
+        "title": "Motion3D MCP Server — 3D Sites &amp; Video Skills | Motion3D",
+        "description": "Connect Motion3D&#39;s official MCP server (npx -y motion3d-mcp) in 1 command. Search 91 3D Three.js blueprints &amp; 304 HTML-to-MP4 Video Skills, install 49 free commercial assets with zero key in Claude Code, Cursor, Codex, Antigravity &amp; OpenClaw.",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$0",
+            "context": "Pricing: $0 Free · $4.5 Single · $12.90/mo Pro · $99/yr · $169 Lifetime | Motion3D VIEW Motion3D × "
+          },
+          {
+            "figure": "$4.5",
+            "context": "Pricing: $0 Free · $4.5 Single · $12.90/mo Pro · $99/yr · $169 Lifetime | Motion3D VIEW Motion3D × EN $ Motio"
+          },
+          {
+            "figure": "$12.90/mo",
+            "context": "Pricing: $0 Free · $4.5 Single · $12.90/mo Pro · $99/yr · $169 Lifetime | Motion3D VIEW Motion3D × EN $ Motion3D / PRICING "
+          },
+          {
+            "figure": "$99/yr",
+            "context": "Pricing: $0 Free · $4.5 Single · $12.90/mo Pro · $99/yr · $169 Lifetime | Motion3D VIEW Motion3D × EN $ Motion3D / PRICING Websites Section"
+          },
+          {
+            "figure": "$169",
+            "context": "Pricing: $0 Free · $4.5 Single · $12.90/mo Pro · $99/yr · $169 Lifetime | Motion3D VIEW Motion3D × EN $ Motion3D / PRICING Websites Sections Compone"
+          },
+          {
+            "figure": "$50,000",
+            "context": "o-renew and cancel anytime · Founding Lifetime is one-time forever. Threekit (Enterprise) $50,000+ / yr Zakeke (SMB SaaS) $700–$3,600/yr + 1.5–1.9% fee Motion3D Source $99/yr or $1"
+          },
+          {
+            "figure": "$700",
+            "context": "nding Lifetime is one-time forever. Threekit (Enterprise) $50,000+ / yr Zakeke (SMB SaaS) $700–$3,600/yr + 1.5–1.9% fee Motion3D Source $99/yr or $169 once · 0% fee Cancel anytime "
+          },
+          {
+            "figure": "$3,600/yr",
+            "context": " Lifetime is one-time forever. Threekit (Enterprise) $50,000+ / yr Zakeke (SMB SaaS) $700–$3,600/yr + 1.5–1.9% fee Motion3D Source $99/yr or $169 once · 0% fee Cancel anytime Month"
+          },
+          {
+            "figure": "$12.90 / mo",
+            "context": "0/yr + 1.5–1.9% fee Motion3D Source $99/yr or $169 once · 0% fee Cancel anytime Monthly US$12.90 / mo Billed monthly · Cancel anytime Subscribe to Pro SKILLS & ACCESS 500 monthly c"
+          },
+          {
+            "figure": "$99 / yr",
+            "context": "ded Auto-renews monthly · Cancel anytime in 1 click Most Popular Save 36% yearly Yearly US$99 / yr US$8.25/mo equivalent · Billed annually Subscribe to Pro SKILLS & ACCESS 500 mont"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": "MIT",
+        "body": "Motion3D MCP Server — 3D Sites & Video Skills | Motion3D VIEW Motion3D × EN $ Motion3D / MCP Websites Sections Components Shaders & 3D Video Skills 304 Tools & MCP Pricing Custom 3D Custom English EN English EN 简体中文 简中 繁體中文 繁中 日本語 JA 한국어 KO Español ES Português (Brasil) PT Deutsch DE Français FR العربية AR Home / Official MCP Server MODEL CONTEXT PROTOCOL · NPM: MOTION3D-MCP · ZERO-KEY READY Official Motion3D MCP Server Give Claude Code, Cursor, Codex, Antigravity, OpenClaw, Windsurf, and Cline direct search & installation across all 91 verified 60fps 3D web blueprints and 304 deterministic 1080p MP4 Video Skills—with 49 permanently free commercial assets requiring zero API key. 9 Free 3D Si",
+        "openSource": true
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:47.557Z"
+    },
+    {
+      "url": "https://github.com/Yazeedx0/qa-superteam",
+      "host": "github.com",
+      "name": "QA Superteam",
+      "discoveredVia": "show-hn",
+      "sourceCategory": "Show HN",
+      "kindHint": "tool",
+      "signal": 3,
+      "claim": "Show HN: QA Superteam – Open-source QA skills for AI coding agents",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://github.com/Yazeedx0/qa-superteam",
+        "finalUrl": "https://github.com/Yazeedx0/qa-superteam",
+        "status": 200,
+        "reachable": true,
+        "title": "GitHub - Yazeedx0/qa-superteam: Turn your coding agent into an evidence-first QA engineering team: risk-based QA skills, real test execution, independently verified bugs and a deterministic release ga",
+        "description": "Turn your coding agent into an evidence-first QA engineering team: risk-based QA skills, real test execution, independently verified bugs and a deterministic release gate (PASS / REVIEW / BLOCK). Works with Claude Code, Codex, Cursor, Gemini CLI and 70+ agents. - Yazeedx0/qa-superteam",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$ 0",
+            "context": "y. Start free for 30 days Compare plans Free The basics for individuals and organizations $ 0 USD Create a free organization Includes: Unlimited public/private repositories Dependa"
+          },
+          {
+            "figure": "$ 4",
+            "context": "ode anywhere on any device. Team Advanced collaboration for individuals and organizations $ 4 USD per user / month Continue with Team Everything from Free, plus: Access to GitHub C"
+          },
+          {
+            "figure": "$ 21",
+            "context": "h automated triage rules. Enterprise AI-powered development, governed at enterprise scale $ 21 USD per user / month Start a free trial Contact Sales GitHub Enterprise now includes "
+          },
+          {
+            "figure": "$0.18",
+            "context": "ind and fix vulnerabilities and leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copil"
+          },
+          {
+            "figure": "$0.07",
+            "context": "d leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copilot agent workflows in isolated"
+          },
+          {
+            "figure": "$5",
+            "context": "ows in isolated, resumable cloud environments. See pricing details Git Large File Storage $5 per month for 50 GB bandwidth and 50 GB of storage. Learn more GitHub Code Quality Fix "
+          },
+          {
+            "figure": "$0",
+            "context": ", etc. Free hours are assigned to personal accounts, rather than free organizations. Free $0 spend limit With policies and controls Team Ability to increase spend limit Enterprise "
+          },
+          {
+            "figure": "$4",
+            "context": " you control – including making changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Track bugs, enhancements, and other"
+          },
+          {
+            "figure": "$21",
+            "context": "ng changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Track bugs, enhancements, and other requests, prioritize work, a"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": "MIT",
+        "body": "GitHub - Yazeedx0/qa-superteam: Turn your coding agent into an evidence-first QA engineering team: risk-based QA skills, real test execution, independently verified bugs and a deterministic release gate (PASS / REVIEW / BLOCK). Works with Claude Code, Codex, Cursor, Gemini CLI and 70+ agents. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection ",
+        "openSource": true
+      },
+      "repo": {
+        "status": 200,
+        "fullName": "Yazeedx0/qa-superteam",
+        "stars": 3,
+        "licence": "MIT",
+        "pushedAt": "2026-12-07T13:50:10Z",
+        "archived": false,
+        "description": "Turn your coding agent into an evidence-first QA engineering team: risk-based QA skills, real test execution, independently verified bugs and a deterministic release gate (PASS / REVIEW / BLOCK). Works with Claude Code, Codex, Cursor, Gemini CLI and 70+ agents."
+      },
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:47.677Z"
+    },
+    {
+      "url": "https://github.com/ccalabro/readyrepo",
+      "host": "github.com",
+      "name": "Readyrepo",
+      "discoveredVia": "show-hn",
+      "sourceCategory": "Show HN",
+      "kindHint": "tool",
+      "signal": 3,
+      "claim": "Show HN: Readyrepo – Check if your repo is ready for AI coding agents",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://github.com/ccalabro/readyrepo",
+        "finalUrl": "https://github.com/ccalabro/readyrepo",
+        "status": 200,
+        "reachable": true,
+        "title": "GitHub - ccalabro/readyrepo: Scan Git repositories for AI coding readiness and generate evidence-backed work plans, agent instructions, and onboarding docs. · GitHub",
+        "description": "Scan Git repositories for AI coding readiness and generate evidence-backed work plans, agent instructions, and onboarding docs. - ccalabro/readyrepo",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$ 0",
+            "context": "y. Start free for 30 days Compare plans Free The basics for individuals and organizations $ 0 USD Create a free organization Includes: Unlimited public/private repositories Dependa"
+          },
+          {
+            "figure": "$ 4",
+            "context": "ode anywhere on any device. Team Advanced collaboration for individuals and organizations $ 4 USD per user / month Continue with Team Everything from Free, plus: Access to GitHub C"
+          },
+          {
+            "figure": "$ 21",
+            "context": "h automated triage rules. Enterprise AI-powered development, governed at enterprise scale $ 21 USD per user / month Start a free trial Contact Sales GitHub Enterprise now includes "
+          },
+          {
+            "figure": "$0.18",
+            "context": "ind and fix vulnerabilities and leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copil"
+          },
+          {
+            "figure": "$0.07",
+            "context": "d leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copilot agent workflows in isolated"
+          },
+          {
+            "figure": "$5",
+            "context": "ows in isolated, resumable cloud environments. See pricing details Git Large File Storage $5 per month for 50 GB bandwidth and 50 GB of storage. Learn more GitHub Code Quality Fix "
+          },
+          {
+            "figure": "$0",
+            "context": ", etc. Free hours are assigned to personal accounts, rather than free organizations. Free $0 spend limit With policies and controls Team Ability to increase spend limit Enterprise "
+          },
+          {
+            "figure": "$4",
+            "context": " you control – including making changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Track bugs, enhancements, and other"
+          },
+          {
+            "figure": "$21",
+            "context": "ng changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Track bugs, enhancements, and other requests, prioritize work, a"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": "Apache-2.0",
+        "body": "GitHub - ccalabro/readyrepo: Scan Git repositories for AI coding readiness and generate evidence-backed work plans, agent instructions, and onboarding docs. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customiz",
+        "openSource": true
+      },
+      "repo": {
+        "status": 200,
+        "fullName": "ccalabro/readyrepo",
+        "stars": 0,
+        "licence": "Apache-2.0",
+        "pushedAt": "2026-12-05T17:18:13Z",
+        "archived": false,
+        "description": "Scan Git repositories for AI coding readiness and generate evidence-backed work plans, agent instructions, and onboarding docs."
+      },
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:47.762Z"
+    },
+    {
+      "url": "https://rudderwp.com/",
+      "host": "rudderwp.com",
+      "name": "RudderWP",
+      "discoveredVia": "show-hn",
+      "sourceCategory": "Show HN",
+      "kindHint": "tool",
+      "signal": 3,
+      "claim": "Show HN: RudderWP – AI agents in wp-admin with Remote MCP and write approvals",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://rudderwp.com/",
+        "finalUrl": "https://rudderwp.com/",
+        "status": 200,
+        "reachable": true,
+        "title": "RudderWP | AI teammates that finish WordPress work",
+        "description": "Self-hosted WordPress AI agent team with human approvals, Remote MCP (WhatsApp, Zapier, n8n, Notion), custom SKILL.md playbooks, Media Library uploads, Google Site Kit, and 10+ form plugins.",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$0",
+            "context": "m Bot Bridge Inline approve OpenAI, Claude, Gemini, Grok AES-256 keys Local Ollama & vLLM $0 token cost Real WordPress Admin screens One plugin, one price No tiers, no locked featu"
+          },
+          {
+            "figure": "$99",
+            "context": " price No tiers, no locked features, no recurring subscription. RudderWP lifetime license $99 Regular direct price. Available for $49 one-time during our AppSumo launch, with lifet"
+          },
+          {
+            "figure": "$49",
+            "context": "recurring subscription. RudderWP lifetime license $99 Regular direct price. Available for $49 one-time during our AppSumo launch, with lifetime WordPress auto-updates and direct em"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": "GPL",
+        "body": "RudderWP | AI teammates that finish WordPress work RudderWP MCP & skills Ecosystem Screens Pricing Docs Redeem Live demo MCP & skills Ecosystem Screens Pricing Docs Redeem AppSumo code Support AI teammates that finish WordPress work Persistent specialist bots inside WordPress Admin with human write approvals, Remote MCP, and custom SKILL.md playbooks. Launch live WordPress demo Watch 90s demo video wp-admin/admin.php?page=rudderwp Select a teammate and test live approval Teammates Forms Desk WhatsApp MCP + 10 forms SEO Lead Google Site Kit + Rank Math Website Team Multi-bot @handle handoff Site Ops Plugin bridge + WooCommerce Forms Desk @forms-bot MCP: WhatsApp · WPForms /whatsapp-lead-follo",
+        "openSource": true
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:47.595Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "1of10",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:48.284Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "23rd",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:48.295Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "3dai studio",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:48.523Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "adfolio design",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:48.687Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "adobe firefly",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:49.112Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "adobe photoshop",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:48.678Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "adobe premiere pro",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:49.359Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "affectui",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:48.881Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "after design",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:49.005Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "agentik",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:49.082Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "ai art create",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:49.358Z"
+    },
+    {
+      "url": "https://aice-x.com/",
+      "host": "aice-x.com",
+      "name": "Aice-x",
+      "discoveredVia": "show-hn",
+      "sourceCategory": "Show HN",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": "Show HN: Aice-x – Private web hosting where your AI agents publish plain HTML",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://aice-x.com/",
+        "finalUrl": "https://aice-x.com/",
+        "status": 200,
+        "reachable": true,
+        "title": "aice-x — one private place for what your agents make",
+        "description": "Your agents make things. Your whole company should see them. Claude, ChatGPT or any agent publishes to one private place: plain HTML, opened with the account your colleagues already have and never an AI vendor account. Every page says who wrote it.",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$0",
+            "context": "r one. An agent that publishes is an author like any other, and it never sleeps. Personal $0 One author — human or agent — who is also the only reader Enough to play-test with your"
+          },
+          {
+            "figure": "$10",
+            "context": "paces and history Every widget, search, spaces MCP connector + CLI Start alone, free Team $10 / author / month $50 / month minimum — 5 authors included, then $10 each 14-day free t"
+          },
+          {
+            "figure": "$50 / mo",
+            "context": "ry widget, search, spaces MCP connector + CLI Start alone, free Team $10 / author / month $50 / month minimum — 5 authors included, then $10 each 14-day free trial on your first up"
+          },
+          {
+            "figure": "$25",
+            "context": "s: features, apps, front-page managers and an agent key Start free, then upgrade Business $25 / author / month $200 / month minimum — 8 authors included, then $25 each Everything i"
+          },
+          {
+            "figure": "$200 / mo",
+            "context": "ont-page managers and an agent key Start free, then upgrade Business $25 / author / month $200 / month minimum — 8 authors included, then $25 each Everything in Team Your own domai"
+          },
+          {
+            "figure": "$50",
+            "context": "organizations that come after you. Try it alone for free. Your whole company reading from $50 a month. Start alone, free Read the ledger › © aice-x privacy terms llms.txt status: b"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": null,
+        "body": "aice-x — one private place for what your agents make Product Install Provenance Pricing Live demo FAQ Start alone, free ✎ publish what your agents make Your agents make things. Your whole company should see them. Memos, runbooks, analyses, mockups: published by Claude, ChatGPT or any agent to one private place your colleagues open with the Google login they already have. Not on your laptop, not on the open internet. Every page is plain HTML, not a proprietary format. Every publish carries a byline. Readers are free. Start alone, free See a live site › Read the ledger › status: Personal open the organization surface, as shipped acme › finance › q3 cloud cost model ⌘K · craig@acme.com Q3 cloud",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:48.960Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "amicons",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:49.448Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "amp",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:49.716Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "amplift",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:49.796Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "anything",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:49.851Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "anyvids 1",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:50.007Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "apify",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:50.192Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "appgrowkit",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:50.356Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "appllama",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:50.600Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "arc",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:50.160Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "arcade",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:50.814Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "ardia browser",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:50.985Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "arq",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:50.720Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "artcraft",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:50.888Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "asciicn",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:50.876Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "aside browser",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:50.786Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "askmyads",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:51.268Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "audio ui",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:51.491Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "autosana 1",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:51.463Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "base44",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:52.047Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "beautiful ui",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:52.417Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "bencho",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:52.008Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "bg0",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:51.546Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "blackbox ai",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:51.763Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "blink 1",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:52.047Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "boardui",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:52.203Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "bolt new",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:52.200Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "botconsole",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:52.587Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "botprompts",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:52.711Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "brandbird",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:52.801Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "brandmark",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:53.378Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "brave browser",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:52.868Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "calendly",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:53.025Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "candor",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:53.215Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "canva",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:53.273Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "canvas ui",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:53.296Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "capcut",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:53.541Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "careerboom",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:53.530Z"
+    },
+    {
+      "url": "https://www.tiktok.com/@toolfolio",
+      "host": "tiktok.com",
+      "name": "chatgpt",
+      "discoveredVia": "toolfolio",
+      "sourceCategory": "Directory listing",
+      "kindHint": "tool",
+      "signal": 1,
+      "claim": null,
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://www.tiktok.com/@toolfolio",
+        "finalUrl": "https://www.tiktok.com/@toolfolio",
+        "status": 200,
+        "reachable": true,
+        "title": "TikTok - Make Your Day",
+        "description": "",
+        "priceSource": "/pricing",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": null,
+        "body": "TikTok - Make Your Day",
+        "openSource": false
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-07T20:39:53.730Z"
     }
   ]
 }
