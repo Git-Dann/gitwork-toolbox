@@ -95,7 +95,7 @@ function cardFor(kind: string | null, slug: string | null): Card {
   return {
     eyebrow: "The studio's working reference",
     tint: "#8F7DFF",
-    title: "Gitwork Toolbox",
+    title: "Toolbox by Gitwork",
     line: "Tools, prompts and kits for the studio — every one opened and read before it went on the list.",
     facts: [
       `${counts.tools} tools`,
@@ -174,7 +174,7 @@ export async function GET(request: Request) {
               position: "relative",
             }}
           >
-            G
+            T
             <div
               style={{
                 position: "absolute",
@@ -246,7 +246,7 @@ export async function GET(request: Request) {
               whiteSpace: "nowrap",
             }}
           >
-            GITWORK TOOLBOX
+            TOOLBOX BY GITWORK
           </div>
         </div>
       </div>

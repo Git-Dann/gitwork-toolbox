@@ -6,16 +6,16 @@ import { counts, designIndex } from "@/lib/data";
 import { shareMeta, siteUrl } from "@/lib/share";
 import "./globals.css";
 
-const TITLE = "Gitwork Toolbox — tools, prompts and kits for the studio";
+const TITLE = "Toolbox by Gitwork — tools, prompts and kits for the studio";
 const LEAD =
   "The studio's working reference: the tools Gitwork has actually assessed, the Foundry starter library, and the verdict on what to use, what to build and what to leave alone.";
 
 export const metadata: Metadata = {
   // Absolute, or every share card resolves against whatever host pasted the link.
   metadataBase: new URL(siteUrl),
-  title: { default: TITLE, template: "%s — Gitwork Toolbox" },
+  title: { default: TITLE, template: "%s — Toolbox by Gitwork" },
   description: LEAD,
-  applicationName: "Gitwork Toolbox",
+  applicationName: "Toolbox by Gitwork",
   ...shareMeta({ title: TITLE, description: LEAD }),
   // An internal studio reference with candid verdicts in it, so it stays out of
   // search results until someone decides otherwise.

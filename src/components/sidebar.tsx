@@ -48,7 +48,7 @@ export function Sidebar({ counts, designApps }: SidebarData) {
 
   const nav = (
     <div className="flex h-full flex-col overflow-y-auto px-2.5 pb-6">
-      <Link href="/" onClick={close} className="mb-4 mt-4 block px-2" aria-label="Gitwork Toolbox">
+      <Link href="/" onClick={close} className="mb-4 mt-4 block px-2" aria-label="Toolbox by Gitwork">
         <Wordmark />
       </Link>
 
@@ -109,7 +109,7 @@ export function Sidebar({ counts, designApps }: SidebarData) {
             />
           </svg>
         </button>
-        <Link href="/" className="min-w-0 flex-1" aria-label="Gitwork Toolbox">
+        <Link href="/" className="min-w-0 flex-1" aria-label="Toolbox by Gitwork">
           <Wordmark />
         </Link>
         <CommandPalette variant="icon" />

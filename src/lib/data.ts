@@ -44,6 +44,13 @@ const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
 export const isNew = (addedAt?: string) =>
   Boolean(addedAt) && Date.now() - Date.parse(addedAt as string) < THIRTY_DAYS;
 
+/**
+ * The additions still inside the NEW window. Static pages evaluate this at build
+ * time, so the figure is only as fresh as the last deploy — which is fine, because
+ * the site rebuilds whenever an entry is added, and that is when the count moves.
+ */
+export const newlyAdded = recentlyAdded.filter((entry) => isNew(entry.addedAt));
+
 const bySlug = <T extends { slug: string }>(items: T[]) =>
   new Map(items.map((item) => [item.slug, item]));
 

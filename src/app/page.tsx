@@ -16,6 +16,7 @@ import {
   getTool,
   groups,
   picks,
+  newlyAdded,
   recentlyAdded,
   recommended,
   starterCollections,
@@ -115,7 +116,13 @@ export default function HomePage() {
         <Section>
           <Container>
             <SectionHeading
-              eyebrow={recentlyAdded.length === 1 ? "1 new" : `${recentlyAdded.length} new`}
+              eyebrow={
+                newlyAdded.length === 0
+                  ? "latest"
+                  : newlyAdded.length === 1
+                    ? "1 in 30 days"
+                    : `${newlyAdded.length} in 30 days`
+              }
               title="Newly added"
               action={{ href: "/new", label: "All additions" }}
             />

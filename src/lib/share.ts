@@ -18,7 +18,7 @@ export function shareCard(kind?: Kind, slug?: string) {
     url: `/api/og${query}`,
     width: 1200,
     height: 630,
-    alt: "Gitwork Toolbox",
+    alt: "Toolbox by Gitwork",
   };
 }
 
@@ -40,7 +40,7 @@ export function shareMeta({
     openGraph: {
       title,
       description,
-      siteName: "Gitwork Toolbox",
+      siteName: "Toolbox by Gitwork",
       url: path,
       type: "website" as const,
       locale: "en_GB",
