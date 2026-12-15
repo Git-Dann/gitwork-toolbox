@@ -8353,6 +8353,433 @@
       "keywords": [],
       "addedAt": "2026-11-26T12:14:59.000Z",
       "addedBy": "Dan"
+    },
+    {
+      "name": "Motion",
+      "website": "https://github.com/motiondivision/motion",
+      "what": "JavaScript and React animation library with a hybrid engine — it drives what it can through the browser's native animation APIs on the compositor and falls back to JavaScript for the rest, which is where the GPU-accelerated claim comes from. Springs, gestures, layout transitions and scroll-linked effects in one package.",
+      "category": "Design engineering / motion",
+      "pricing": "Freemium",
+      "priceDetail": "Core library MIT and free. Motion+ is a paid add-on: a one-time Personal licence with lifetime updates, or an annual per-seat Business plan. The repo publishes no figures for either.",
+      "usefulness": "High",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "This is Framer Motion renamed. The practical trap is the import path — `motion/react`, not `framer-motion` — so anything copied from a pre-rename tutorial fails at the import line rather than somewhere informative.",
+        "The most active library in this batch by a distance: last commit 14 December 2026, and the twenty commits in its feed span about three days.",
+        "The split matters on client work. The core is MIT and safe to ship; Motion+ is a separate paid licence, so check which half an example came from before it ends up in a deliverable."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Lottie-web",
+      "website": "https://github.com/airbnb/lottie-web",
+      "what": "Renders After Effects animations in the browser from JSON exported by the Bodymovin plugin, with a renderer option of SVG, canvas or HTML. Still the de-facto runtime that every Lottie-producing tool targets.",
+      "category": "Design engineering / motion",
+      "pricing": "Free",
+      "priceDetail": "Free. MIT licence.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Last commit 19 November 2024 — over two years ago — against 792 open issues. There is no archived banner, so the repo looks alive at a glance and is not. Treat it as frozen infrastructure rather than a maintained dependency.",
+        "That is survivable precisely because it is a build-time player with a stable file format, but it means a bug you hit is a bug you fix yourself or route around in the animation.",
+        "We already list Lottielab and Rive for producing the files. This is the thing that plays them, which is the half you actually ship."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Manim (Community Edition)",
+      "website": "https://github.com/ManimCommunity/manim",
+      "what": "Python framework for programmatic maths animation: you subclass Scene, write a construct() method of self.play() calls, and render from the CLI. The community fork of 3Blue1Brown's original, double-licensed MIT with copyright split between 3blue1brown LLC and the community developers.",
+      "category": "Design engineering / motion graphics",
+      "pricing": "Free",
+      "priceDetail": "Free. MIT, double-licensed.",
+      "usefulness": "Low",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "The README states it is 'currently undergoing a major refactor' and that contributions implementing new features will not be accepted during it. Active on fixes — last commit 30 November 2026 — but closed for new capability, which is the thing to know before building a pipeline on it.",
+        "Low for us rather than bad: it renders video files from Python for explanatory maths. Nothing about it targets the browser, so it is a studio tool for a kind of content we rarely sell."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Motion Canvas",
+      "website": "https://github.com/motion-canvas/motion-canvas",
+      "what": "TypeScript library that programs animations with generator functions, paired with an editor giving a real-time preview. Built for vector animation timed against a voice-over rather than for UI motion.",
+      "category": "Design engineering / motion graphics",
+      "pricing": "Free",
+      "priceDetail": "Free. MIT licence.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Generators are the interesting idea here: an animation reads as sequential code with yields where time passes, which is far easier to reason about than a timeline of offsets.",
+        "Slowing down. Last commit 2 July 2026, and the twenty commits in its feed stretch back to October 2024 — so roughly five months quiet and not moving fast before that. Fine for a one-off explainer, thinner ground for anything we have to maintain."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Konva",
+      "website": "https://github.com/konvajs/konva",
+      "what": "2D canvas framework built on a scene graph, so every shape carries its own events, dragging, transforms, caching and export rather than you tracking hit regions by hand. Runs server-side too, with an added canvas backend.",
+      "category": "Design engineering / canvas SDK",
+      "pricing": "Free",
+      "priceDetail": "Free. MIT licence.",
+      "usefulness": "High",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "The one in this batch that maps onto work we actually sell: design editors, whiteboards, annotation tools and diagram surfaces. Hit-testing and a transformer handle are the parts everyone underestimates, and it ships both.",
+        "Maintained by the team behind Polotno, who sponsor development and ship a commercial product on it. That is a healthier maintenance signal than a solo repo, with the usual caveat that the roadmap follows their product.",
+        "Genuinely active: last commit 9 December 2026, twenty commits inside nine days, only two open issues."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Two.js",
+      "website": "https://github.com/jonobr1/two.js",
+      "what": "Renderer-agnostic 2D drawing API — the same scene and the same calls render to WebGL, canvas2d or SVG, chosen at setup. Also runs headless through the node canvas package.",
+      "category": "Design engineering / canvas SDK",
+      "pricing": "Free",
+      "priceDetail": "Free. MIT licence.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "The renderer swap is the pitch: build once, then output SVG for something that must be inspectable or print-ready and WebGL when it has to be fast, without rewriting the scene.",
+        "Active — last commit 12 December 2026 — but effectively one maintainer with a single named sponsor, so treat it as a solo project with good hygiene rather than a backed library."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Lume",
+      "website": "https://github.com/lume/lume",
+      "what": "Builds 2D and 3D scenes out of custom HTML elements, powered by CSS3D, WebGL or both, on top of its own web-component system. A WebGL engine of its own, glas, is marked work in progress.",
+      "category": "Design engineering / canvas SDK",
+      "pricing": "Free",
+      "priceDetail": "Free. MIT licence.",
+      "usefulness": "Low",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Last commit 14 October 2025 — fourteen months — against 120 open issues, and the core WebGL engine is still flagged WIP. The idea is lovely; the maintenance is not there.",
+        "Writing a 3D scene as HTML elements is a real ergonomic win for designers who can read markup but not Three.js. It is just not a dependency to hand a client on current evidence."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "TweenJS",
+      "website": "https://github.com/CreateJS/TweenJS",
+      "what": "Chainable tweening library from the CreateJS suite — Tween.get(target).to({...}, duration).wait().call() — tweening numeric object properties and CSS styles, with Timeline and Ease classes alongside.",
+      "category": "Design engineering / motion",
+      "pricing": "Free",
+      "priceDetail": "Free. MIT licence.",
+      "usefulness": "None",
+      "buildVerdict": "N/A",
+      "notes": [
+        "Dead, without saying so. Last commit 27 March 2021 — five and a half years — and the twenty commits in its feed stretch back to 2017, so it was barely moving for years before that. There is no archived banner, which is exactly how a library like this keeps getting picked up.",
+        "Listed so nobody re-audits it. For new work the chainable API it is remembered for is covered by Motion, Anime.js or Shifty, all of which are maintained."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Ola",
+      "website": "https://github.com/franciscop/ola",
+      "what": "Tiny library that interpolates numbers smoothly and computes the value only when you read it, so there is no tick loop running. Setting a new target mid-transition eases from wherever it currently is instead of jumping, which is the specific failure it exists to fix.",
+      "category": "Design engineering / motion",
+      "pricing": "Free",
+      "priceDetail": "Free. MIT licence.",
+      "usefulness": "Medium",
+      "buildVerdict": "Weekend build",
+      "notes": [
+        "The mid-transition case is the whole point and it is a real bug class: live counters, cursor-following elements and anything driven by incoming data get a visible snap when a new value lands mid-animation. Its README names TweenMax and Tween.js as libraries that do snap.",
+        "Compute-on-read means no animation loop to start, stop or leak, which suits values that update irregularly rather than every frame.",
+        "Slow but alive — last release 24 October 2026, with a feed reaching back to 2019. A hundred-odd lines of maths we could write ourselves, which is why the build verdict is a weekend rather than never."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "gifenc",
+      "website": "https://github.com/mattdesl/gifenc",
+      "what": "Fast pure-JavaScript GIF encoder for browser and Node: quantise RGBA to a palette, map pixels to palette indices, LZW-compress the frames. Work can be split across web workers.",
+      "category": "Creative ops / image optimisation",
+      "pricing": "Free",
+      "priceDetail": "Free. MIT licence.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Real numbers, which is rare here: 150 frames at 1024x1024 in about 2.1 seconds across four workers against roughly 5 seconds on the main thread, and 'often more than twice as fast' as GIF.js. Nine kilobytes before gzip.",
+        "No dithering, so the README itself says it is best suited to flat vector-style graphics. Photographic sources will band.",
+        "Carries an 'experimental' badge and says it is still a WIP, and the last commit was 19 September 2024 — over two years. Stable enough for a build step; not something to put on a critical path without pinning."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Shifty",
+      "website": "https://github.com/jeremyckahn/shifty",
+      "what": "TypeScript tweening engine that interpolates between start and target states over a duration with easing, calling a render callback each update, with playback control, lifecycle hooks and promise support for async/await.",
+      "category": "Design engineering / motion",
+      "pricing": "Free",
+      "priceDetail": "Free. MIT licence.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Promise support is the differentiator — awaiting a tween rather than nesting callbacks makes sequenced animation read like ordinary async code.",
+        "It calls itself 'the fastest TypeScript animation engine on the web' and the README carries no benchmark backing that. Treat the claim as marketing; the library is fine on its own terms.",
+        "Active — last commit 7 December 2026 — but effectively one maintainer with bots and AI co-authoring most recent commits."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "AffectUI",
+      "website": "https://github.com/flohoeller/affectui",
+      "what": "React components for the surfaces AI agents need and nothing else provides: agent trees, tool calls, traces, handoffs and approvals, plus ordinary app components. One .tsx file per component with styles inside, installed through the shadcn CLI or an MCP server.",
+      "category": "Generative UI / AI interfaces",
+      "pricing": "Freemium",
+      "priceDetail": "Free components MIT and in this repo. A paid affectUI Pro adds 232 further items; the repo publishes no price for it.",
+      "usefulness": "High",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Closest thing in this batch to work we are already doing. Agent traces, tool-call display and approval flows are the parts of an AI interface everyone rebuilds badly, and having them as copy-in files rather than a dependency suits client handover.",
+        "The free repo is a one-way sync from the paid product — the README says fixes go through issues rather than pull requests because the files are generated elsewhere. So you can read and fork it, but you cannot really contribute, and the free set is whatever the vendor chooses to keep free.",
+        "One maintainer, 229 commits, last synced 14 December 2026."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "DialKit",
+      "website": "https://www.dialkit.dev/",
+      "what": "Live control panel for tuning an interface while it runs — sliders, toggles, colour, pad, range, angle, vector, spring and easing editors, around twenty control types — with a Vite or Next.js plugin that writes the values you settle on back into the source. Development only by design.",
+      "category": "Design engineering / design-to-code",
+      "pricing": "Free",
+      "priceDetail": "No pricing published on the site. Installed as `dialkit@3` from npm.",
+      "usefulness": "High",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Write-back is what separates this from every other debug GUI: you drag until the spring feels right and the number lands in the file, instead of being transcribed by hand and rounded wrong.",
+        "Not a knob component library despite the name — 'dials' is the panel, not a widget you ship to users. It never reaches production.",
+        "No licence stated on the site, and it is one person (Josh Puckett). Check the repo's licence file before it goes near client work. React, Solid, Svelte, Vue, Lit and plain JavaScript are all shown."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Cloud Lab",
+      "website": "https://github.com/lovisdotio/cloud-lab",
+      "what": "Real-time volumetric cloud renderer in WebGL 2 — seeded formations, animated airflow and a lighting pipeline you can move the sun across, with a cutaway through the density field. Live demo rather than a library to install.",
+      "category": "Creative coding / WebGL",
+      "pricing": "Free",
+      "priceDetail": "Free. MIT licence.",
+      "usefulness": "Medium",
+      "buildVerdict": "Serious product (1-3 months)",
+      "notes": [
+        "Volumetric clouds are a standing request on hero sections and nobody has a cheap answer. This is a readable MIT implementation with the lighting worked out, which is a far better starting point than a shader snippet.",
+        "By Lovis Odin, 700 stars, live demo at cloud-lab-lovis.vercel.app. Dan's own fork of this exists at Git-Dann/cloud-lab; the upstream is the one to watch.",
+        "Raymarched volumetrics are expensive. Budget for a quality ladder and a still fallback before promising this on a page that has to work on a mid-range phone."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Winc",
+      "website": "https://winc.si/",
+      "what": "Desktop code editor written in Rust with its own rendering engine — multiple cursors, find and replace, side-by-side diffs, git staging, file tree, terminal tabs, Markdown preview and an optional Vim mode. SSH and WSL are marked experimental.",
+      "category": "Developer tools / code editors",
+      "pricing": "Free",
+      "priceDetail": "No pricing published. A sponsor page exists. Version 0.3.601 at the time of reading.",
+      "usefulness": "Low",
+      "buildVerdict": "N/A",
+      "notes": [
+        "The performance numbers are the pitch — 95ms cold start, 7.83MB binary, a 3.9GB file opened in 154ms — and every one of them is self-reported by the vendor with no method given.",
+        "The page contradicts itself and the product: the copy says 'Four themes' in one place and 'Twelve more themes come with it' in another, and the version in the screenshots (0.1.733, 0.1.789) does not match the 0.3.601 in the header. Small things, but they are the ones you can check, and they did not survive checking.",
+        "No licence type shown on the site despite a public repo, and SSH and WSL are flagged experimental. By DEEIX AI, UI in English and Simplified Chinese. Interesting to watch, not something to move a team onto."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Bracketario",
+      "website": "https://austinblake.space/apps/bracketario",
+      "what": "Free tournament bracket maker for 2 to 64 entrants — single elimination, double elimination, round robin with a standings table, and heats scored on points. Exports a PNG or a view-only link that carries the whole bracket in the URL.",
+      "category": "Productivity / planning",
+      "pricing": "Free",
+      "priceDetail": "Free, with an optional tip jar. No account and no sign-up.",
+      "usefulness": "Low",
+      "buildVerdict": "Weekend build",
+      "notes": [
+        "Brackets live in browser storage only. Clearing site data loses them, and there is no account to recover from — fine for a Friday tournament, not for anything that has to survive the week.",
+        "The share link encodes a snapshot in the URL rather than storing it server-side, which is a neat trick and means a shared bracket is frozen at the moment you sent it.",
+        "A one-person seasonal project (part of an '18 Apps of Christmas' run) with no licence stated. Listed because it does the job with no friction, not because it is infrastructure."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Remotion Agent Skills",
+      "link": "https://github.com/remotion-dev/skills",
+      "resourceType": "Open-source repo",
+      "category": "AI coding / agent skills",
+      "takeaway": "Remotion's own fourteen agent skills, covering best practices, create, markup, studio, render, maps, elements, captions, SaaS, interactivity, docs, licence, upgrade and multimedia. Installed with `npx remotion skills add`, and the README names Claude Code, Codex, Grok Build, Kimi Code and OpenCode as targets.",
+      "whatToDo": "Reference, and the closest thing to a model for our own. Action: read how they scope and name fourteen skills for one framework before the next pass on the Foundry skills library.",
+      "cost": "Free",
+      "usefulness": "High",
+      "notes": [
+        "A framework vendor shipping maintained agent skills as a first-class artefact is the pattern worth copying — it is the answer to agents getting a framework subtly wrong from stale training data.",
+        "No licence shown on the repo. For 9.4k stars on an official vendor repo that is an odd gap, and it matters if we lift the structure rather than just read it. Worth an issue asking them to add one.",
+        "Active: last commit 14 December 2026, with the feed reaching back to 1 October 2026."
+      ],
+      "kind": "resource",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "List of Dirty, Naughty, Obscene and Otherwise Bad Words",
+      "link": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words",
+      "resourceType": "Open-source repo",
+      "category": "Engineering practice / content moderation",
+      "takeaway": "Shutterstock's profanity lists, one plain-text file per language with a single term per line, covering 27 languages plus a French (Canada) variant. Used in production to filter their autocomplete and recommendation output, and published on npm as `naughty-words`.",
+      "whatToDo": "Reference, with judgement. Action: use it as the seed list the next time a client build needs user-generated content filtered, rather than writing one from scratch or shipping nothing.",
+      "cost": "Free",
+      "usefulness": "Medium",
+      "notes": [
+        "CC-BY-4.0, so attribution is required if we ship it — a licence condition that is easy to miss on something that looks like a data file.",
+        "Last commit 13 July 2020. For a word list that is less damaging than it sounds, but it means six years of new slang and evasion spellings are missing. A blocklist is a floor, never the whole moderation story.",
+        "Blunt instrument by design: term matching has no context, so it will catch Scunthorpe and miss anything deliberately obfuscated. Pair it with review rather than trusting it."
+      ],
+      "kind": "resource",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Layers — Resources",
+      "link": "https://layers.to/resources",
+      "resourceType": "Directory",
+      "category": "Tool discovery",
+      "takeaway": "A curated directory of roughly seventy design and front-end tools, grouped into design apps, design in code, AI builders, AI images, AI skills, MCP servers, mockups, fonts, icons, colour and learning, each with a one-line description and a Free / Paid / Open source label.",
+      "whatToDo": "Skim-and-steal, not a source of truth. Action: use the AI skills and MCP servers sections as a watchlist for the discovery queue, then verify anything interesting here before it gets a row.",
+      "cost": "Free",
+      "usefulness": "Low",
+      "notes": [
+        "The labels describe the listed tools, not Layers itself, and are the directory's own judgement rather than anything we have checked.",
+        "Several entries are 'Coming soon' placeholders, including Layers' own motion product, so the real count of usable rows is lower than it looks.",
+        "There is an Advertise link and no sponsorship disclosure on the listings. We have been caught by that pattern before in this list — assume placement may be paid until the site says otherwise."
+      ],
+      "kind": "resource",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Inspicado",
+      "link": "https://inspicado.com/",
+      "resourceType": "Directory",
+      "category": "Design research / UI patterns",
+      "takeaway": "A reference library of 465,000 app screens, 118,000 user flows and 24,000 creator ads from real shipped products, with revenue and download estimates shown against most entries. The public library is free to browse without an account.",
+      "whatToDo": "Reference for pitch and pattern work. Action: pull flows from it when scoping an onboarding or paywall, and use the revenue estimates to argue a pattern's commercial track record rather than its looks.",
+      "cost": "Free",
+      "usefulness": "Medium",
+      "notes": [
+        "The scale is the value — flows rather than isolated screens is the rarer half, and it is the half that actually settles an argument about sequencing.",
+        "The revenue and download figures are Appfigures estimates, not reported numbers. Fine as a rough signal of which apps are doing well; not a figure to put in a deck.",
+        "The site carries sponsor slots with a rotation control, so some placement is paid. The pricing page says the public library is free but publishes no plan figures for whatever an account adds."
+      ],
+      "kind": "resource",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Swingverse",
+      "link": "https://github.com/earthtojake/swing",
+      "resourceType": "Open-source repo",
+      "category": "Creative coding / WebGL",
+      "takeaway": "An open-world browser game in Three.js — rope-swinging between towers across a procedurally generated painted city at dusk, with custom shaders, a timed course and gamepad haptics. MIT, though the Renderpeople character models are excluded and stay under their own licence.",
+      "whatToDo": "Reference for WebGL craft and performance budgeting. Action: read the shader and city-generation code before the next brief that wants an explorable 3D scene, and note what it does not attempt.",
+      "cost": "Free",
+      "usefulness": "Low",
+      "notes": [
+        "Despite the repo URL it is not a swipe-card library — the project is `swingverse`, and `earthtojake/swing` redirects. Easy to add to a list on the name alone and be wrong about what it is.",
+        "A complete, playable artefact rather than a demo, which makes it a better read than a tech showcase: the compromises are visible because it has to hold a frame rate while someone plays.",
+        "Committed today, 186 stars, essentially one person with AI co-authoring. A reference, not a dependency."
+      ],
+      "kind": "resource",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "OpenAI 'Skydive' — 9to5Mac",
+      "link": "https://9to5mac.com/2026/12/14/openai-teases-mysterious-livestream-announcement-today-dive-in/",
+      "resourceType": "Article/blog post",
+      "category": "AI coding / developer news",
+      "takeaway": "Coverage of OpenAI's 14 December 2026 livestream teaser. The body of the article is speculation written before the event; the substance is in the updates, which relay an Axios early look describing Skydive as a faster, voice-driven way to use ChatGPT Computer Use, built on GPT-6.1 Terra and launching first on Mac for Pro and Business users.",
+      "whatToDo": "One-day news, read once. Action: note the direction — voice-driven computer use on the desktop — and check the primary source before repeating any of the detail to a client.",
+      "cost": "Free",
+      "usefulness": "Low",
+      "notes": [
+        "Most of the article is guesswork ahead of a teaser tweet. The reporting that matters is second-hand from Axios and we have not verified it against OpenAI's own announcement.",
+        "The direction is the useful part for us: agentic desktop control moving to voice and shipping Mac-first is a UX pattern clients will start asking about, whatever the specifics turn out to be.",
+        "The page carries Amazon affiliate links with an FTC disclosure. Normal for the publisher, worth knowing about the source."
+      ],
+      "kind": "resource",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "awesome-free-fable",
+      "link": "https://github.com/RitOnchain/awesome-free-fable",
+      "resourceType": "Open-source repo",
+      "category": "AI coding / local models",
+      "takeaway": "NOT a way to use Claude Fable for free, despite the name. It is a single setup guide for running a community fine-tune of Qwen4-35B-A3B — trained on 400 Claude Fable 5 coding traces — locally through llama.cpp, wired into Cline, Roo Code, OpenCode or Python. Its own README says plainly that it is 'not Fable 5 and not an Anthropic product'.",
+      "whatToDo": "Read the framing, skip the tool. Action: none — it is listed so the name does not catch anyone twice.",
+      "cost": "Free",
+      "usefulness": "None",
+      "notes": [
+        "Training a model on another provider's outputs is a terms-of-service question for whoever runs it, not a settled one. Nobody should put this near client work until that has been checked properly, and the repo does not raise it at all.",
+        "No published benchmarks — the README says so itself — so the claim that it carries Fable 5's coding behaviour is untested. It also needs 13.7 to 39.6GB of model files plus around 22GB of RAM, which is a workstation, not a laptop.",
+        "One commit, a sponsor banner with UTM tracking, a request to follow the author on X 'for new free AI tools almost every day', and cross-links to the same owner's crypto-trading repos. 'Awesome' lists are indexes; this is one guide wearing the naming convention for reach."
+      ],
+      "kind": "resource",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "D3 Motion Pro (heyyashd skills)",
+      "link": "https://heyyashd-skills.pages.dev/",
+      "resourceType": "Open-source repo",
+      "category": "AI coding / agent skills",
+      "takeaway": "A single-page site offering one agent skill as an 18.2KB ZIP plus a SKILL.md. The page never says what the skill does, which tool it targets, or how to install it — the format implies Claude, but the site does not state it.",
+      "whatToDo": "Skip. Action: none, unless someone wants to pay the follow to find out what is in it.",
+      "cost": "Free",
+      "usefulness": "None",
+      "notes": [
+        "The download is gated behind following the author on X and pasting a link to one of their posts. That is engagement farming rather than distribution, and it is the reason to leave this one alone regardless of whether the skill is any good.",
+        "No licence, no install steps, no description. About five hundred characters of page in total.",
+        "Listed to record that it was checked. If the skill surfaces somewhere readable with a licence attached, it is worth a second look on its merits."
+      ],
+      "kind": "resource",
+      "addedAt": "2026-12-15T09:58:49.000Z",
+      "addedBy": "Dan"
     }
   ]
 }
