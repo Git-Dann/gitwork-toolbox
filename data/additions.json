@@ -8780,6 +8780,168 @@
       "kind": "resource",
       "addedAt": "2026-12-15T09:58:49.000Z",
       "addedBy": "Dan"
+    },
+    {
+      "name": "Magic UI",
+      "website": "https://magicui.design/",
+      "what": "150+ free animated React components built on Tailwind and Motion, positioned as a companion to shadcn/ui rather than a replacement. Copy-paste through a shadcn-style registry. A separate paid product, Magic UI Pro, sells blocks and templates.",
+      "category": "Design engineering / component libraries",
+      "pricing": "Freemium",
+      "priceDetail": "The component library is free and MIT. Magic UI Pro is a separate $199 one-time \"Individual License\" covering 50+ sections and 9+ templates, with lifetime updates and no subscription. A marketing widget on the same page quotes $49, which contradicts the tier price — $199 is what the pricing section serves.",
+      "usefulness": "High",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "24.3k stars, one open issue and a commit two days before this was written — by a distance the most used library in this batch, and the one most likely to still be around in two years.",
+        "The free library is MIT and unencumbered. The Pro licence is not: it forbids reselling or redistributing the products in original or modified form, and sets $10,000 in liquidated damages per instance of unauthorised redistribution. Fine for client sites, a problem if a template ever gets passed to a client as reusable source.",
+        "Pro is non-refundable and governed by California law. It does not say \"client work\" in terms — the wording is \"commercial use in their business\" — so for agency use the permission is implied rather than written."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-17T09:55:42.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Aceternity UI",
+      "website": "https://ui.aceternity.com/",
+      "what": "Copy-paste React components heavy on marketing-page motion, installed through the shadcn CLI by adding the @aceternity registry, or via its MCP server. Built on Motion and Tailwind. 100+ components free; blocks, templates and landing pages sit behind a paid licence.",
+      "category": "Design engineering / component libraries",
+      "pricing": "Freemium",
+      "priceDetail": "100+ components free. One-year licence $169 (list $249), lifetime $199 (list $299), team of 10 $1,590 (list $1,990) — all one-time, no subscription. Templates on their own $79.",
+      "usefulness": "High",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Not MIT. The paid licence is per-item and formed between the buyer and the item author, with Aceternity explicitly not a party — so there is no single vendor to chase if an item turns out to be a problem.",
+        "Client and commercial use is allowed and end products may be sold. What is prohibited is redistributing the items themselves, or building themes and templates for sale from them — which bites the moment we want to productise a build rather than ship it to one client.",
+        "No public repo, so no commit history, no issue tracker and nothing to fork. Unlike the MIT libraries here, if it stalls you have a zip and a licence rather than code you can maintain."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-17T09:55:42.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Cult UI",
+      "website": "https://www.cult-ui.com/",
+      "what": "154 animated React components installed through the shadcn registry — Tailwind v4, shadcn theme tokens, most of them animated with Motion. The CLI copies source into the project, so the code is yours outright.",
+      "category": "Design engineering / component libraries",
+      "pricing": "Free",
+      "priceDetail": "Free and MIT. The site publishes no pricing page — /pricing returns 404. A separate paid product, AI SDK Agents, is promoted on the same site and is not part of Cult UI.",
+      "usefulness": "High",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "The site says it is \"maintained full time\". The commit feed's most recent entry is 29 October 2026, seven weeks before this was written. The claim is not borne out — not a reason to avoid it at 8.1k stars and MIT, but do not plan around a fix landing quickly.",
+        "Built against Tailwind v4 and shadcn theme tokens, so it drops cleanly into a project already on both and will fight you on Tailwind v3.",
+        "Nolly Studio, effectively a single maintainer with the occasional merged PR. MIT makes a stall survivable, because the components are already copied into your repo by the time it matters."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-17T09:55:42.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Park UI",
+      "website": "https://park-ui.com/",
+      "what": "MIT component library built on Ark UI and Panda CSS rather than Radix and Tailwind, which is what separates it from everything else in this batch. Framework-agnostic by design — the repo carries React and Solid fixes — and now served under the Chakra UI organisation on GitHub.",
+      "category": "Design engineering / component libraries",
+      "pricing": "Free",
+      "priceDetail": "MIT and free. The repo states no paid tier. The documentation site was returning 503 and then refusing connections outright while this was written, so pricing could not be confirmed on the site itself.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "The documentation site could not be read — three URLs returned 503 and a later check was refused at the connection. This entry is written from the repository, which was readable. Component count and the exact install path are unconfirmed; check the docs once the site is back.",
+        "Ark UI plus Panda CSS is a genuinely different stack from the shadcn/Radix/Tailwind line that the rest of this list sits on. That makes it the real alternative here rather than another restyling, and also means it will not drop into an existing shadcn project.",
+        "2.4k stars, 12 open issues and a commit two days before this was written. Almost every commit is by one maintainer, with two outside contributors carrying one commit each — thin cover for a library this central if it were adopted."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-17T09:55:42.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "8bitcn UI",
+      "website": "https://www.8bitcn.com/",
+      "what": "A retro pixel-art restyling of shadcn/ui — the same components installed the same way (shadcn add @8bitcn/button), imported from a separate 8bit directory so it sits alongside the originals rather than replacing them.",
+      "category": "Design engineering / component libraries",
+      "pricing": "Free",
+      "priceDetail": "Free and open source, MIT. No pricing page — /pricing returns 404. Funded by sponsorship tiers that publish no prices.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Two editions are in flight: a \"UI SDK\" one and a Radix one, and the Radix edition is marked deprecated and due for removal in the release after next. Take the UI SDK edition — most write-ups still show the other.",
+        "2.1k stars, 13 open issues and a commit three days before this was written. Largely one maintainer with contributors, and many commits carry AI-agent co-author trailers.",
+        "The aesthetic is the entire product. It suits a game, a dev tool or a deliberately retro brand and nothing else, so it belongs here as a style option rather than a default kit."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-17T09:55:42.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Smooth UI",
+      "website": "https://smoothui.dev/",
+      "what": "React 19 components for motion-led interfaces, installed with its own smoothui-cli or through the shadcn registry, with the source landing in your project. Tailwind v4, animated with Motion and GSAP.",
+      "category": "Design engineering / component libraries",
+      "pricing": "Free",
+      "priceDetail": "Free and MIT. No pricing page — /pricing returns 404.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Releases run through release-please with a maintained changelog and a versioned CLI, which is more release discipline than most libraries this size — worth something if you pin versions.",
+        "Pulls in GSAP as well as Motion for some components. Check which you are actually importing before a bundle that already has one animation library quietly gains a second.",
+        "1.1k stars and a commit three days before this was written, but effectively a single maintainer. MIT, so a stall costs you future components rather than the ones already copied in."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-17T09:55:42.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Spell UI",
+      "website": "https://spell.sh/",
+      "what": "Copy-paste React components installed through a shadcn-style registry — 33 in the docs, Tailwind-based, Motion for the animated ones. Ships an MCP endpoint so an agent can pull a component in rather than you copying it by hand.",
+      "category": "Design engineering / component libraries",
+      "pricing": "Free",
+      "priceDetail": "Free and MIT. The site publishes no pricing at all — /pricing returns 404.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Sits beside shadcn/ui rather than replacing it: the docs say the design is heavily inspired by shadcn and it installs the same way, so it drops into a project already using it.",
+        "1.4k stars and a commit two days before this was written, so it is live — but smaller and younger than Magic UI or Cult UI. Fewer components, less proven, and that is the trade.",
+        "A sponsor programme was taken offline in August 2026 \"while Whop is paused\". That says the funding model is unsettled, not that the code is at risk — MIT means client work is unencumbered either way."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-17T09:55:42.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Planes",
+      "website": "https://useplanes.com/",
+      "what": "252 React components and templates — heroes, logins, navbars, footers, pricing sections and complete pages — copied into your project by the shadcn CLI. Tailwind v4 and the motion package. Ships an MCP server, an llms.txt and five agent skills for Claude Code on the upper tiers.",
+      "category": "Design engineering / component libraries",
+      "pricing": "Paid",
+      "priceDetail": "No free tier. Pro $99 one-time (list $149, one developer); Exclusive $139 (list $239) adds the agent kit and custom component requests; Team $399 for 5 seats (list $599), or $80 per developer at 10 seats. Pro to Exclusive upgrade $39. All sales final, no refunds. The sale price ran to 31 December 2026.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "No licence is named anywhere on the site. The FAQ grants unlimited personal, client and commercial use with no attribution and forbids reselling the components — that is a licence summary in prose, which is thinner ground than Aceternity's written terms for a comparable price.",
+        "No public repo and no free tier, so there is no way to read the code before paying, and no refunds if it disappoints.",
+        "The agent kit and MCP server are the genuinely differentiated part — almost nothing else in this category ships skills for Claude Code. That is the reason to consider it over the free libraries, not the component count."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-17T09:55:42.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Craftwork",
+      "website": "https://craftwork.design/components",
+      "what": "NOT a component library despite appearing in lists of them — a design-asset marketplace (Figma, Framer, Webflow, fonts, icons, 3D) whose components page is a catalogue of other people's libraries. 1,437 components across 12 libraries, Magic UI and Smooth UI among them, wrapped in a copy-code button and an agent prompt that rebuilds the styles on your own tokens.",
+      "category": "Web templates / marketplaces",
+      "pricing": "Freemium",
+      "priceDetail": "Free tier gives 5 premium assets a month. Pro $49 per quarter, or $149 a year ($12.42/mo billed yearly). Lifetime $449 one-time. Team $299 a year for up to 5 members on one shared account. 14-day refund, and only if nothing has been downloaded.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "The aggregation is both the point and the catch. Magic UI and Smooth UI are free and MIT at source, so paying here buys the browse-and-paste layer and the token-rewriting prompt, not the code.",
+        "Licence varies per component. Open-source ones keep their own terms (MIT, Apache 2.0, BSD, ISC). Craftwork-licensed ones allow client and commercial work for the life of the project but forbid republishing the code in any library, registry, kit or marketplace, and forbid training AI on it.",
+        "The pack licence covers companies up to 20 people. Above that, or to sell a product containing Craftwork items, you need the Extended licence — check client headcount before using these on a larger engagement."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-17T09:55:42.000Z",
+      "addedBy": "Dan"
     }
   ]
 }
