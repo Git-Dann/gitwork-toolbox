@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { SearchField, Select } from "@/components/filter-ui";
 import { Badge } from "@/components/ui";
+import { matchesTerms, parseQuery } from "@/lib/search";
 import type { AdminItem } from "@/lib/types";
 
 type Draft = { recommended: boolean; approved: boolean; note: string };
@@ -112,17 +113,14 @@ export function AdminEditor({
   );
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const terms = parseQuery(query);
     const rank = (item: AdminItem) => {
       const draft = current(item);
       return Number(draft.recommended) * 2 + Number(draft.approved);
     };
     return items
       .filter((item) => matches(item))
-      .filter(
-        (item) =>
-          !q || item.name.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q),
-      )
+      .filter((item) => matchesTerms(`${item.name} ${item.meta}`, terms))
       .sort((a, b) => {
         if (sort === "name") return a.name.localeCompare(b.name);
         if (sort === "added") {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SearchField, Select, useFilterWriter } from "@/components/filter-ui";
+import { matchesTerms, parseQuery, type Term } from "@/lib/search";
 import type { DesignApp } from "@/lib/types";
 
 const PAGE = 48;
@@ -45,17 +46,19 @@ export function DesignBrowser({
 
   useEffect(() => setLimit(PAGE), [query, category]);
 
-  const matchesQuery = (app: DesignApp, q: string) =>
-    !q || app.name.toLowerCase().includes(q) || app.summary.toLowerCase().includes(q);
+  const matchesQuery = (app: DesignApp, terms: Term[]) =>
+    matchesTerms(`${app.name} ${app.category} ${app.summary}`, terms);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return apps.filter((app) => (!category || app.category === category) && matchesQuery(app, q));
+    const terms = parseQuery(query);
+    return apps.filter(
+      (app) => (!category || app.category === category) && matchesQuery(app, terms),
+    );
   }, [apps, category, query]);
 
   const categoryOptions = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const inQuery = apps.filter((app) => matchesQuery(app, q));
+    const terms = parseQuery(query);
+    const inQuery = apps.filter((app) => matchesQuery(app, terms));
     const options = categories
       .map((item) => ({ item, count: inQuery.filter((app) => app.category === item.slug).length }))
       .filter((o) => o.count > 0 || category === o.item.slug)

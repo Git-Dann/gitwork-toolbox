@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { lockScroll } from "@/lib/scroll-lock";
+import { parseQuery, scoreTerms } from "@/lib/search";
 import type { SearchEntry } from "@/lib/types";
 
 const HREF: Record<SearchEntry["kind"], string> = {
@@ -19,16 +20,6 @@ const KIND_LABEL: Record<SearchEntry["kind"], string> = {
   resource: "Resource",
   design: "DESIGN.md",
 };
-
-function score(entry: SearchEntry, query: string) {
-  const name = entry.name.toLowerCase();
-  if (name === query) return 100;
-  if (name.startsWith(query)) return 80;
-  if (name.includes(query)) return 60;
-  if (entry.meta.toLowerCase().includes(query)) return 30;
-  if (entry.blurb.toLowerCase().includes(query)) return 20;
-  return 0;
-}
 
 export function CommandPalette({
   variant = "sidebar",
@@ -101,10 +92,10 @@ export function CommandPalette({
 
   const results = useMemo(() => {
     if (!entries) return [];
-    const q = query.trim().toLowerCase();
-    if (!q) return entries.filter((entry) => entry.pick).slice(0, 12);
+    const terms = parseQuery(query);
+    if (!terms.length) return entries.filter((entry) => entry.pick).slice(0, 12);
     return entries
-      .map((entry) => ({ entry, value: score(entry, q) }))
+      .map((entry) => ({ entry, value: scoreTerms(entry, terms) }))
       .filter((row) => row.value > 0)
       .sort(
         (a, b) =>

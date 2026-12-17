@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Select } from "@/components/filter-ui";
 import { Badge } from "@/components/ui";
+import { matchesTerms, parseQuery } from "@/lib/search";
 
 export type QueueItem = {
   url: string;
@@ -44,14 +45,11 @@ export function ProposalQueue({ items, canSave }: { items: QueueItem[]; canSave:
   );
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const terms = parseQuery(query);
     return items.filter(
       (item) =>
         (!source || item.discoveredVia === source) &&
-        (!q ||
-          item.name.toLowerCase().includes(q) ||
-          (item.host ?? "").includes(q) ||
-          item.description.toLowerCase().includes(q)),
+        matchesTerms(`${item.name} ${item.host ?? ""} ${item.description}`, terms),
     );
   }, [items, source, query]);
 

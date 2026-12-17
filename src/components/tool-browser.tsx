@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CompactRow, ToolCard } from "@/components/cards";
 import { SearchField, Select, useFilterWriter } from "@/components/filter-ui";
+import { matchesTerms, parseQuery } from "@/lib/search";
 import type { Group, ToolListItem } from "@/lib/types";
 
 /** Resources share the same areas as tools, so an area view lists both. */
@@ -149,16 +150,13 @@ export function ToolBrowser({
   }, [tools, group, pricing, verdict, hideDead]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const terms = parseQuery(query);
     return tools
       .filter((tool) => {
         if (!matches(tool)) return false;
-        if (!q) return true;
-        return (
-          tool.name.toLowerCase().includes(q) ||
-          tool.what.toLowerCase().includes(q) ||
-          tool.category.toLowerCase().includes(q) ||
-          tool.domain.toLowerCase().includes(q)
+        return matchesTerms(
+          `${tool.name} ${tool.what} ${tool.category} ${tool.domain}`,
+          terms,
         );
       })
       .sort((a, b) => {
@@ -177,9 +175,11 @@ export function ToolBrowser({
   // The area counts include resources, so an area view has to show them too.
   const areaResources = useMemo(() => {
     if (!group) return [];
-    const q = query.trim().toLowerCase();
+    const terms = parseQuery(query);
     return resources.filter(
-      (resource) => resource.group === group && (!q || resource.name.toLowerCase().includes(q)),
+      (resource) =>
+        resource.group === group &&
+        matchesTerms(`${resource.name} ${resource.resourceType}`, terms),
     );
   }, [resources, group, query]);
 

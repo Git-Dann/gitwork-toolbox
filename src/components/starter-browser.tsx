@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { StarterCard } from "@/components/cards";
 import { SearchField, Select, useFilterWriter } from "@/components/filter-ui";
+import { matchesTerms, parseQuery } from "@/lib/search";
 import type { StarterListItem, Tag } from "@/lib/types";
 
 const PAGE = 36;
@@ -60,17 +61,15 @@ export function StarterBrowser({
   useEffect(() => setLimit(PAGE), [query, type, tag, recommendedOnly, featuredOnly]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const terms = parseQuery(query);
     return starters.filter((starter) => {
       if (type && starter.type !== type) return false;
       if (tag && !starter.tags.includes(tag)) return false;
       if (recommendedOnly && !starter.recommended) return false;
       if (featuredOnly && !starter.featured) return false;
-      if (!q) return true;
-      return (
-        starter.name.toLowerCase().includes(q) ||
-        starter.summary.toLowerCase().includes(q) ||
-        starter.tags.some((item) => item.includes(q))
+      return matchesTerms(
+        `${starter.name} ${starter.summary} ${starter.tags.join(" ")}`,
+        terms,
       );
     });
   }, [starters, query, type, tag, recommendedOnly, featuredOnly]);
