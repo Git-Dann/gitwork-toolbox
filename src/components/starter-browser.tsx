@@ -2,12 +2,20 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { StarterCard } from "@/components/cards";
+import { StarterCard, StarterRow } from "@/components/cards";
 import { SearchField, Select, useFilterWriter } from "@/components/filter-ui";
 import { matchesTerms, parseQuery } from "@/lib/search";
 import type { StarterListItem, Tag } from "@/lib/types";
 
 const PAGE = 36;
+
+/** A row is a fifth the height of a card, so the list view earns a bigger page. */
+const ROWS_PAGE = 60;
+
+const VIEWS = [
+  { value: "rows", label: "List" },
+  { value: "cards", label: "Cards" },
+] as const;
 
 const TYPE_LABEL: Record<string, string> = {
   PROMPT: "Prompts",
@@ -38,9 +46,10 @@ export function StarterBrowser({
   const tag = params.get("tag") ?? "";
   const recommendedOnly = params.get("recommended") === "1";
   const featuredOnly = params.get("featured") === "1";
+  const view = params.get("view") === "cards" ? "cards" : "rows";
 
   const [query, setQuery] = useState(params.get("q") ?? "");
-  const [limit, setLimit] = useState(PAGE);
+  const [limit, setLimit] = useState(ROWS_PAGE);
   const lastWritten = useRef<string | null>(null);
 
   useEffect(() => {
@@ -58,7 +67,8 @@ export function StarterBrowser({
     setQuery((current) => (current === incoming ? current : incoming));
   }, [params]);
 
-  useEffect(() => setLimit(PAGE), [query, type, tag, recommendedOnly, featuredOnly]);
+  const page = view === "cards" ? PAGE : ROWS_PAGE;
+  useEffect(() => setLimit(page), [query, type, tag, recommendedOnly, featuredOnly, page]);
 
   const filtered = useMemo(() => {
     const terms = parseQuery(query);
@@ -174,7 +184,7 @@ export function StarterBrowser({
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
         <p className="label text-mute">
           {filtered.length} {filtered.length === 1 ? "starter" : "starters"}
         </p>
@@ -183,6 +193,24 @@ export function StarterBrowser({
             Clear
           </a>
         ) : null}
+        <div className="ml-auto flex items-center gap-0.5 rounded-full border border-hair p-0.5">
+          {VIEWS.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              aria-pressed={view === item.value}
+              onClick={() => write({ view: item.value === "rows" ? null : item.value })}
+              className="label rounded-full px-2.5 py-1 transition-colors"
+              style={
+                view === item.value
+                  ? { background: "var(--accent)", color: "var(--on-accent)" }
+                  : { color: "var(--text-mute)" }
+              }
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {filtered.length === 0 ? (
@@ -198,20 +226,28 @@ export function StarterBrowser({
         </div>
       ) : (
         <>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-            {filtered.slice(0, limit).map((starter) => (
-              <StarterCard key={starter.slug} starter={starter} />
-            ))}
-          </div>
+          {view === "cards" ? (
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+              {filtered.slice(0, limit).map((starter) => (
+                <StarterCard key={starter.slug} starter={starter} />
+              ))}
+            </div>
+          ) : (
+            <div className="surface mt-5 overflow-hidden">
+              {filtered.slice(0, limit).map((starter) => (
+                <StarterRow key={starter.slug} starter={starter} />
+              ))}
+            </div>
+          )}
           {filtered.length > limit ? (
             <div className="mt-8 flex flex-col items-center gap-3">
               <button
                 type="button"
-                onClick={() => setLimit((value) => value + PAGE)}
+                onClick={() => setLimit((value) => value + page)}
                 className="rounded-full px-5 py-2.5 text-sm transition-opacity hover:opacity-85"
                 style={{ background: "var(--accent)", color: "var(--on-accent)" }}
               >
-                Load {Math.min(PAGE, filtered.length - limit)} more
+                Load {Math.min(page, filtered.length - limit)} more
               </button>
               <p className="label text-mute">
                 Showing {limit} of {filtered.length}

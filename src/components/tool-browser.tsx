@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CompactRow, ToolCard } from "@/components/cards";
+import { CompactRow, ToolCard, ToolRow } from "@/components/cards";
 import { SearchField, Select, useFilterWriter } from "@/components/filter-ui";
 import { matchesTerms, parseQuery } from "@/lib/search";
 import type { Group, ToolListItem } from "@/lib/types";
@@ -28,10 +28,32 @@ const SORTS: { value: Sort; label: string }[] = [
 
 const PRICING = ["Free", "Freemium", "Paid"] as const;
 
+/**
+ * Rows are a fifth the height of a card, so the list view can show far more before the
+ * page becomes a wall. Unpaginated, 254 rows ran to 27,000px on a phone.
+ */
+const CARDS_PAGE = 36;
+const ROWS_PAGE = 60;
+
+const VIEWS = [
+  { value: "rows", label: "List" },
+  { value: "cards", label: "Cards" },
+] as const;
+
 const VERDICTS = [
   { value: "recommended", label: "Recommended" },
   { value: "approved", label: "Gitwork approved" },
 ] as const;
+
+/**
+ * Ratings that keep a tool out of the default view. We wrote these verdicts ourselves and
+ * then rendered them identically to everything else, which made 309 rows read as one
+ * undifferentiated pile. They stay listed, searchable and one click away.
+ */
+const LOW_VALUE = new Set(["Low", "None"]);
+
+/** Filter value standing for every category in this area that holds a single tool. */
+const OTHER = "__other";
 
 const USEFULNESS_RANK: Record<string, number> = {
   High: 0,
@@ -72,9 +94,14 @@ export function ToolBrowser({
       ? "approved"
       : "";
   const hideDead = params.get("dead") !== "1";
+  const cat = params.get("cat") ?? "";
+  const showLow = params.get("low") === "1";
+  const view = params.get("view") === "cards" ? "cards" : "rows";
 
   const [query, setQuery] = useState(params.get("q") ?? "");
   const [sort, setSort] = useState<Sort>((params.get("sort") as Sort) ?? "verdict");
+  const page = view === "cards" ? CARDS_PAGE : ROWS_PAGE;
+  const [limit, setLimit] = useState(page);
   const lastWritten = useRef<string | null>(null);
   const write = useFilterWriter("/tools");
 
@@ -97,25 +124,91 @@ export function ToolBrowser({
     setQuery((current) => (current === incoming ? current : incoming));
   }, [params]);
 
+  /**
+   * Category counts inside the current area, computed without the category filter so each
+   * option can say what choosing it would give. Written out rather than routed through
+   * matches(), because matches() depends on the thin-category set derived from this.
+   */
+  const areaCategoryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const tool of tools) {
+      if (group && tool.group !== group) continue;
+      if (pricing && tool.pricing !== pricing) continue;
+      if (verdict === "recommended" && !tool.recommended) continue;
+      if (verdict === "approved" && !tool.approved) continue;
+      if (hideDead && tool.linkStatus === "dead") continue;
+      if (!showLow && LOW_VALUE.has(tool.usefulness)) continue;
+      counts.set(tool.category, (counts.get(tool.category) ?? 0) + 1);
+    }
+    return counts;
+  }, [tools, group, pricing, verdict, hideDead, showLow]);
+
+  /**
+   * 24 of the 69 categories hold a single tool, so a flat category list is mostly dead
+   * ends. Singletons collect under one "Other" option instead of each getting a row.
+   */
+  const thinCategories = useMemo(
+    () => new Set([...areaCategoryCounts].filter(([, n]) => n === 1).map(([name]) => name)),
+    [areaCategoryCounts],
+  );
+
   // One matcher, so the counts and the grid can never disagree about what a filter means.
   const matches = useMemo(
     () =>
-      (tool: ToolListItem, over: { group?: string; pricing?: string; verdict?: string } = {}) => {
+      (
+        tool: ToolListItem,
+        over: { group?: string; pricing?: string; verdict?: string; cat?: string } = {},
+      ) => {
         const g = over.group ?? group;
         const p = over.pricing ?? pricing;
         const v = over.verdict ?? verdict;
+        const c = over.cat ?? cat;
         if (g && tool.group !== g) return false;
         if (p && tool.pricing !== p) return false;
         if (v === "recommended" && !tool.recommended) return false;
         if (v === "approved" && !tool.approved) return false;
         if (hideDead && tool.linkStatus === "dead") return false;
+        if (!showLow && LOW_VALUE.has(tool.usefulness)) return false;
+        if (c === OTHER && !thinCategories.has(tool.category)) return false;
+        if (c && c !== OTHER && tool.category !== c) return false;
         return true;
       },
-    [group, pricing, verdict, hideDead],
+    [group, pricing, verdict, hideDead, cat, showLow, thinCategories],
   );
 
-  const countWith = (over: { group?: string; pricing?: string; verdict?: string }) =>
+  const countWith = (over: { group?: string; pricing?: string; verdict?: string; cat?: string }) =>
     tools.filter((tool) => matches(tool, over)).length;
+
+  const catOptions = useMemo(() => {
+    const named = [...areaCategoryCounts]
+      .filter(([, n]) => n > 1)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([name, n]) => ({ value: name, label: `${name.split(" / ")[1] ?? name} (${n})` }));
+    const total = [...areaCategoryCounts.values()].reduce((sum, n) => sum + n, 0);
+    const options = [{ value: "", label: `All categories (${total})` }, ...named];
+    if (thinCategories.size > 1) {
+      options.push({ value: OTHER, label: `Other (${thinCategories.size})` });
+    }
+    return options;
+  }, [areaCategoryCounts, thinCategories]);
+
+  /**
+   * How many rows the low-rating default is holding back, under everything else currently
+   * applied. Shown as the toggle label, so the filter is never silently subtracting.
+   */
+  const lowHidden = useMemo(() => {
+    if (showLow) return 0;
+    const terms = parseQuery(query);
+    return tools.filter((tool) => {
+      if (!LOW_VALUE.has(tool.usefulness)) return false;
+      if (group && tool.group !== group) return false;
+      if (pricing && tool.pricing !== pricing) return false;
+      if (verdict === "recommended" && !tool.recommended) return false;
+      if (verdict === "approved" && !tool.approved) return false;
+      if (hideDead && tool.linkStatus === "dead") return false;
+      return matchesTerms(`${tool.name} ${tool.what} ${tool.category} ${tool.domain}`, terms);
+    }).length;
+  }, [tools, showLow, group, pricing, verdict, hideDead, query]);
 
   const areaOptions = useMemo(() => {
     // An area holding only resources still leads somewhere — the area view lists them
@@ -183,8 +276,13 @@ export function ToolBrowser({
     );
   }, [resources, group, query]);
 
+  // Any change to what is being listed starts the page count again.
+  useEffect(() => {
+    setLimit(page);
+  }, [page, query, group, cat, pricing, verdict, showLow, sort]);
+
   const groupName = groups.find((item) => item.slug === group)?.name;
-  const hasFilter = Boolean(group || pricing || verdict || query.trim());
+  const hasFilter = Boolean(group || cat || pricing || verdict || showLow || query.trim());
 
   return (
     <div>
@@ -194,9 +292,17 @@ export function ToolBrowser({
           <Select
             ariaLabel="Area"
             value={group}
-            onChange={(value) => write({ group: value })}
+            onChange={(value) => write({ group: value, cat: null })}
             options={areaOptions}
           />
+          {group && catOptions.length > 2 ? (
+            <Select
+              ariaLabel="Category"
+              value={cat}
+              onChange={(value) => write({ cat: value })}
+              options={catOptions}
+            />
+          ) : null}
           <Select
             ariaLabel="Pricing"
             value={pricing}
@@ -224,16 +330,52 @@ export function ToolBrowser({
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
         <p className="label text-mute">
           {filtered.length} {filtered.length === 1 ? "tool" : "tools"}
           {groupName ? ` · ${groupName}` : ""}
         </p>
+        {lowHidden ? (
+          <button
+            type="button"
+            onClick={() => write({ low: "1" })}
+            className="label text-mute underline-offset-2 hover:text-accent hover:underline"
+          >
+            +{lowHidden} rated low
+          </button>
+        ) : null}
+        {showLow ? (
+          <button
+            type="button"
+            onClick={() => write({ low: null })}
+            className="label text-accent underline-offset-2 hover:underline"
+          >
+            Hide low-rated
+          </button>
+        ) : null}
         {hasFilter ? (
           <a href="/tools" className="label text-accent hover:underline">
             Clear
           </a>
         ) : null}
+        <div className="ml-auto flex items-center gap-0.5 rounded-full border border-hair p-0.5">
+          {VIEWS.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              aria-pressed={view === item.value}
+              onClick={() => write({ view: item.value === "rows" ? null : item.value })}
+              className="label rounded-full px-2.5 py-1 transition-colors"
+              style={
+                view === item.value
+                  ? { background: "var(--accent)", color: "var(--on-accent)" }
+                  : { color: "var(--text-mute)" }
+              }
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {filtered.length === 0 && areaResources.length === 0 ? (
@@ -250,11 +392,36 @@ export function ToolBrowser({
       ) : (
         <>
           {filtered.length ? (
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-              {filtered.map((tool) => (
-                <ToolCard key={tool.slug} tool={tool} />
-              ))}
-            </div>
+            <>
+              {view === "cards" ? (
+                <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                  {filtered.slice(0, limit).map((tool) => (
+                    <ToolCard key={tool.slug} tool={tool} />
+                  ))}
+                </div>
+              ) : (
+                <div className="surface mt-5 overflow-hidden">
+                  {filtered.slice(0, limit).map((tool) => (
+                    <ToolRow key={tool.slug} tool={tool} />
+                  ))}
+                </div>
+              )}
+              {filtered.length > limit ? (
+                <div className="mt-8 flex flex-col items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setLimit((value) => value + page)}
+                    className="rounded-full px-5 py-2.5 text-sm transition-opacity hover:opacity-85"
+                    style={{ background: "var(--accent)", color: "var(--on-accent)" }}
+                  >
+                    Load {Math.min(page, filtered.length - limit)} more
+                  </button>
+                  <p className="label text-mute">
+                    Showing {limit} of {filtered.length}
+                  </p>
+                </div>
+              ) : null}
+            </>
           ) : null}
 
           {areaResources.length ? (

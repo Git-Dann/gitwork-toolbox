@@ -25,7 +25,62 @@ import {
   toolsInGroup,
 } from "@/lib/data";
 
+/**
+ * What the tools page will actually show: it hides dead links and, by default, the
+ * ratings we ourselves called Low. A lane whose count did not match the view it opens
+ * would be worse than no count at all.
+ */
+const inDefaultView = (tool: { usefulness: string; linkStatus: string }) =>
+  tool.usefulness !== "Low" && tool.usefulness !== "None" && tool.linkStatus !== "dead";
+
+const laneHref = (group: string, category?: string) =>
+  `/tools?group=${group}${category ? `&cat=${encodeURIComponent(category)}` : ""}`;
+
+/**
+ * Job-shaped ways in. The hero used to offer "browse 307 starters" and "the tools list",
+ * which are the same undifferentiated pile under two names — a visitor arriving with a
+ * task had nowhere to start. These open a view narrow enough to read in one screen.
+ */
+const LANES: { title: string; note: string; group?: string; category?: string; href?: string }[] = [
+  {
+    title: "Building a UI",
+    note: "Component libraries",
+    group: "design-engineering",
+    category: "Design engineering / component libraries",
+  },
+  {
+    title: "Making it move",
+    note: "Animation and transitions",
+    group: "design-engineering",
+    category: "Design engineering / motion",
+  },
+  {
+    title: "Design into code",
+    note: "Figma and handoff",
+    group: "design-engineering",
+    category: "Design engineering / design-to-code",
+  },
+  { title: "Coding with agents", note: "The AI coding shelf", group: "ai-coding" },
+  {
+    title: "Recording a demo",
+    note: "Screen capture and video",
+    group: "creative-and-assets",
+    category: "Video & capture / screen recording",
+  },
+];
+
 export default function HomePage() {
+  const lanes = LANES.map((lane) => ({
+    ...lane,
+    href: lane.href ?? laneHref(lane.group ?? "", lane.category),
+    count: tools.filter(
+      (tool) =>
+        inDefaultView(tool) &&
+        tool.group === lane.group &&
+        (!lane.category || tool.category === lane.category),
+    ).length,
+  })).filter((lane) => lane.count > 0);
+
   const recommendedAll = [
     ...recommended.tools.map((tool) => ({
       href: `/tools/${tool.slug}`,
@@ -110,6 +165,30 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
+
+      {/* ---------------------------------------------------------- start here */}
+      {lanes.length ? (
+        <section className="border-b border-hair">
+          <Container className="py-8">
+            <Eyebrow className="text-mute">Start here</Eyebrow>
+            <div className="mt-4 grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr))]">
+              {lanes.map((lane) => (
+                <Link
+                  key={lane.href}
+                  href={lane.href}
+                  className="surface surface-hover group flex flex-col p-4"
+                >
+                  <span className="text-[0.95rem] font-medium leading-snug transition-colors group-hover:text-[var(--accent-soft)]">
+                    {lane.title}
+                  </span>
+                  <span className="mt-1 text-[0.8rem] leading-snug text-mute">{lane.note}</span>
+                  <span className="label mt-3 text-accent">{lane.count} tools →</span>
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
       {/* -------------------------------------------------------- newly added */}
       {recentlyAdded.length ? (

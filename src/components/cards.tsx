@@ -139,6 +139,98 @@ export function ToolCard({ tool }: { tool: ToolListItem }) {
   );
 }
 
+/**
+ * The "High" mark, and only that one. A badge on every row would be noise — what a
+ * scanning reader needs is the few worth stopping on, so Medium and below say nothing.
+ */
+function Verdict({ value }: { value: string }) {
+  if (value !== "High") return null;
+  return (
+    <span
+      className="shrink-0 rounded-full px-1.5 py-px font-mono text-[10px] uppercase tracking-wider"
+      style={{ background: "var(--accent-wash)", color: "var(--accent-soft)" }}
+    >
+      High
+    </span>
+  );
+}
+
+/**
+ * One row, two shapes. Narrow, it stacks: name, then what it does, then the metadata —
+ * every block full width so nothing is squeezed into a few characters. From `sm` it
+ * becomes a single line with the name in a fixed column, so names and descriptions line
+ * up down the page and the eye can run straight down one of them.
+ *
+ * Every block that can hold long text needs min-w-0 to be allowed to truncate; a flex
+ * child defaults to min-width:auto and will push its content out of the viewport instead.
+ */
+const ROW =
+  "surface-hover group flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-hair px-3 py-2.5 last:border-0";
+const ROW_NAME = "flex w-full min-w-0 items-center gap-2.5 sm:w-56 sm:shrink-0";
+const ROW_BODY = "line-clamp-1 w-full min-w-0 text-sm leading-relaxed text-soft sm:flex-1";
+const ROW_META =
+  "flex w-full min-w-0 items-center gap-2 sm:w-auto sm:shrink sm:justify-end";
+
+/**
+ * Compact row, the default density for the long lists. A card devotes roughly 250px of
+ * its 450 to the vendor's own hero image, which is marketing rather than information;
+ * at 309 tools that is 46 screens of scrolling. The row keeps what you actually compare
+ * on — name, what it does, price, area — and the cards stay a click away.
+ */
+export function ToolRow({ tool }: { tool: ToolListItem }) {
+  const dead = tool.linkStatus === "dead";
+  return (
+    <Link href={`/tools/${tool.slug}`} className={ROW} aria-label={tool.name}>
+      <span className={ROW_NAME}>
+        <ItemIcon name={tool.name} icon={tool.icon} size="sm" />
+        <span className="flex min-w-0 items-center">
+          <h3 className={NAME}>{tool.name}</h3>
+          <Marks
+            recommended={tool.recommended}
+            approved={tool.approved}
+            addedAt={tool.addedAt}
+            pinned={tool.pinned}
+          />
+        </span>
+      </span>
+      <span className={ROW_BODY}>{tool.what}</span>
+      <span className={ROW_META}>
+        <Verdict value={tool.usefulness} />
+        <span className="min-w-0 truncate font-mono text-[11px] text-mute">
+          {tool.pricing} · {tool.category.split(" / ")[1] ?? tool.category}
+          {dead ? " · dead" : ""}
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+export function StarterRow({ starter }: { starter: StarterListItem }) {
+  const tags = starter.tags.filter((tag) => tag !== "prompt-library").slice(0, 2);
+  return (
+    <Link href={`/starters/${starter.slug}`} className={ROW} aria-label={starter.name}>
+      <span className={ROW_NAME}>
+        <Monogram name={starter.name} />
+        <span className="flex min-w-0 items-center">
+          <h3 className={NAME}>{starter.name}</h3>
+          <Marks
+            recommended={starter.recommended}
+            approved={starter.approved}
+            addedAt={starter.addedAt}
+          />
+        </span>
+      </span>
+      <span className={ROW_BODY}>{starter.summary}</span>
+      <span className={ROW_META}>
+        <span className="min-w-0 truncate font-mono text-[11px] text-mute">
+          {starter.typeLabel}
+          {tags.length ? ` · ${tags.join(" · ")}` : ""}
+        </span>
+      </span>
+    </Link>
+  );
+}
+
 export function StarterCard({ starter }: { starter: StarterListItem }) {
   const tags = starter.tags.filter((tag) => tag !== "prompt-library").slice(0, 2);
   return (
