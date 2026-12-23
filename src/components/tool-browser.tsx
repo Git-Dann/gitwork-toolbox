@@ -189,8 +189,17 @@ export function ToolBrowser({
     if (thinCategories.size > 1) {
       options.push({ value: OTHER, label: `Other (${thinCategories.size})` });
     }
+    // A category whose count has fallen to one (or zero) under another filter drops out
+    // of the list above while still filtering the grid. Keep the active one offered, or
+    // the control disappears and only Clear can undo it.
+    if (cat && cat !== OTHER && !options.some((option) => option.value === cat)) {
+      options.push({
+        value: cat,
+        label: `${cat.split(" / ")[1] ?? cat} (${areaCategoryCounts.get(cat) ?? 0})`,
+      });
+    }
     return options;
-  }, [areaCategoryCounts, thinCategories]);
+  }, [areaCategoryCounts, thinCategories, cat]);
 
   /**
    * How many rows the low-rating default is holding back, under everything else currently
@@ -206,9 +215,11 @@ export function ToolBrowser({
       if (verdict === "recommended" && !tool.recommended) return false;
       if (verdict === "approved" && !tool.approved) return false;
       if (hideDead && tool.linkStatus === "dead") return false;
+      if (cat === OTHER && !thinCategories.has(tool.category)) return false;
+      if (cat && cat !== OTHER && tool.category !== cat) return false;
       return matchesTerms(`${tool.name} ${tool.what} ${tool.category} ${tool.domain}`, terms);
     }).length;
-  }, [tools, showLow, group, pricing, verdict, hideDead, query]);
+  }, [tools, showLow, group, pricing, verdict, hideDead, query, cat, thinCategories]);
 
   const areaOptions = useMemo(() => {
     // An area holding only resources still leads somewhere — the area view lists them
@@ -217,7 +228,8 @@ export function ToolBrowser({
     // so under those filters a zero-tool area really is a dead end and is dropped.
     const narrowed = Boolean(pricing || verdict);
     const options = groups
-      .map((item) => ({ item, count: countWith({ group: item.slug }) }))
+      // Choosing an area clears the category, so each area is counted without it.
+      .map((item) => ({ item, count: countWith({ group: item.slug, cat: "" }) }))
       .filter(
         (o) =>
           o.count > 0 ||
@@ -225,22 +237,22 @@ export function ToolBrowser({
           (!narrowed && o.item.count > 0),
       )
       .map((o) => ({ value: o.item.slug, label: `${o.item.name} (${o.count})` }));
-    return [{ value: "", label: `All areas (${countWith({ group: "" })})` }, ...options];
-  }, [groups, tools, group, pricing, verdict, hideDead]);
+    return [{ value: "", label: `All areas (${countWith({ group: "", cat: "" })})` }, ...options];
+  }, [groups, tools, group, pricing, verdict, hideDead, cat, showLow, thinCategories]);
 
   const pricingOptions = useMemo(() => {
     const options = PRICING.map((tier) => ({ tier, count: countWith({ pricing: tier }) }))
       .filter((o) => o.count > 0 || pricing === o.tier)
       .map((o) => ({ value: o.tier, label: `${o.tier} (${o.count})` }));
     return [{ value: "", label: `Any pricing (${countWith({ pricing: "" })})` }, ...options];
-  }, [tools, group, pricing, verdict, hideDead]);
+  }, [tools, group, pricing, verdict, hideDead, cat, showLow, thinCategories]);
 
   const verdictOptions = useMemo(() => {
     const options = VERDICTS.map((item) => ({ item, count: countWith({ verdict: item.value }) }))
       .filter((o) => o.count > 0 || verdict === o.item.value)
       .map((o) => ({ value: o.item.value, label: `${o.item.label} (${o.count})` }));
     return [{ value: "", label: `Any verdict (${countWith({ verdict: "" })})` }, ...options];
-  }, [tools, group, pricing, verdict, hideDead]);
+  }, [tools, group, pricing, verdict, hideDead, cat, showLow, thinCategories]);
 
   const filtered = useMemo(() => {
     const terms = parseQuery(query);
@@ -267,14 +279,16 @@ export function ToolBrowser({
 
   // The area counts include resources, so an area view has to show them too.
   const areaResources = useMemo(() => {
-    if (!group) return [];
+    // Resources carry no tool category, so under one they would be a block of unrelated
+    // rows below a short, specific list.
+    if (!group || cat) return [];
     const terms = parseQuery(query);
     return resources.filter(
       (resource) =>
         resource.group === group &&
         matchesTerms(`${resource.name} ${resource.resourceType}`, terms),
     );
-  }, [resources, group, query]);
+  }, [resources, group, cat, query]);
 
   // Any change to what is being listed starts the page count again.
   useEffect(() => {
@@ -295,7 +309,7 @@ export function ToolBrowser({
             onChange={(value) => write({ group: value, cat: null })}
             options={areaOptions}
           />
-          {group && catOptions.length > 2 ? (
+          {group && (catOptions.length > 2 || cat) ? (
             <Select
               ariaLabel="Category"
               value={cat}

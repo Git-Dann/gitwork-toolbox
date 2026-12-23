@@ -45,25 +45,35 @@ export function parseQuery(query: string): Term[] {
 }
 
 /**
- * Below this length a term has to match a whole word rather than appear inside
- * one. Without it the most common search on this site — "ui" — is useless,
- * because it hits inside build, builder, guide, suite, liquid and requires, and
- * silently drags in rows that have nothing to do with UI.
+ * Below this length a term must start a word rather than appear anywhere inside
+ * one. Plain substring makes the most common search here — "ui" — useless, as it
+ * hits inside build, builder, guide, suite, liquid and requires. Matching the
+ * start of a word rules all of those out, since none of them begins "ui".
+ *
+ * It has to be the start of a word and not the whole word, or nobody can type:
+ * searching is incremental, and a whole-word rule means "figma" passes through
+ * "fig" matching nothing, so the palette blanks on the third keystroke and comes
+ * back on the fourth.
  */
-const WHOLE_WORD_BELOW = 4;
+const WORD_START_BELOW = 4;
 
-/** True when every term appears somewhere in the text, in any order. */
+/**
+ * True when every term appears somewhere in the text, in any order.
+ *
+ * The length test is on each variant rather than on the term, because stripping a
+ * plural shortens it: "ches" is four characters but its variant "che" is three,
+ * and taking the substring path with that would match "cache".
+ */
 export function matchesTerms(haystack: string, terms: Term[]): boolean {
   if (!terms.length) return true;
   const hay = haystack.toLowerCase();
-  let words: Set<string> | null = null;
-  return terms.every((term) => {
-    if (term.raw.length >= WHOLE_WORD_BELOW) {
-      return term.variants.some((variant) => hay.includes(variant));
-    }
-    words ??= new Set(hay.split(/[^a-z0-9+#]+/));
-    return term.variants.some((variant) => words?.has(variant));
-  });
+  let words: string[] | null = null;
+  const hit = (variant: string) => {
+    if (variant.length >= WORD_START_BELOW) return hay.includes(variant);
+    words ??= hay.split(/[^a-z0-9+#]+/).filter(Boolean);
+    return words.some((word) => word.startsWith(variant));
+  };
+  return terms.every((term) => term.variants.some(hit));
 }
 
 /**

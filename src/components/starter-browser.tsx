@@ -49,7 +49,8 @@ export function StarterBrowser({
   const view = params.get("view") === "cards" ? "cards" : "rows";
 
   const [query, setQuery] = useState(params.get("q") ?? "");
-  const [limit, setLimit] = useState(ROWS_PAGE);
+  const page = view === "cards" ? PAGE : ROWS_PAGE;
+  const [limit, setLimit] = useState(page);
   const lastWritten = useRef<string | null>(null);
 
   useEffect(() => {
@@ -67,7 +68,6 @@ export function StarterBrowser({
     setQuery((current) => (current === incoming ? current : incoming));
   }, [params]);
 
-  const page = view === "cards" ? PAGE : ROWS_PAGE;
   useEffect(() => setLimit(page), [query, type, tag, recommendedOnly, featuredOnly, page]);
 
   const filtered = useMemo(() => {
