@@ -47,7 +47,7 @@ export function DesignBrowser({
   useEffect(() => setLimit(PAGE), [query, category]);
 
   const matchesQuery = (app: DesignApp, terms: Term[]) =>
-    matchesTerms(`${app.name} ${app.category} ${app.summary}`, terms);
+    matchesTerms(`${app.name} ${app.category} ${app.summary} ${app.descriptor}`, terms);
 
   const filtered = useMemo(() => {
     const terms = parseQuery(query);

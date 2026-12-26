@@ -710,17 +710,49 @@ const shorten = (value, max = 130) => {
 const isPick = (item) => item.recommended || item.usefulness === "High";
 
 /**
- * The text the command palette searches but never shows: the untruncated description
- * plus our own notes and the real pricing. Those notes are the most considered writing
- * on the site — licence terms, who maintains it, what will bite on client work — and
- * until now none of it was findable. "MIT licence" and "single maintainer" both matched
- * nothing while describing 22 and 11 tools respectively.
+ * One searchable blob per record, attached here so that every search box on the site —
+ * the command palette, tools, starters, resources — looks at exactly the same text. Each
+ * surface used to search a different handful of fields, so the same query gave different
+ * answers depending on where you typed it, and whole vocabularies were unreachable: 265
+ * tags, 719 keywords, every one of our notes, every licence and price we recorded.
  *
- * It roughly doubles the index, 62KB to 151KB over the wire. The index is fetched on the
- * first ⌘K and cached, so nobody pays for it by loading a page.
+ * Deduplicated to unique words. A query is split on whitespace and no term ever spans a
+ * word, so dropping repeats cannot lose a match, and it takes roughly a third off.
+ *
+ * Prompt bodies are deliberately excluded: they take the index from 182KB to 385KB
+ * gzipped on their own, and a starter is found by its name, summary, tags and keywords
+ * long before anyone searches for a phrase buried inside one.
  */
-const deepText = (item, summary) =>
-  clean([summary, ...(item.notes ?? []), item.priceDetail, item.whatToDo].filter(Boolean).join(" "));
+const searchBlob = (parts) => {
+  const seen = new Set();
+  for (const part of parts) {
+    if (!part) continue;
+    for (const word of String(part).toLowerCase().split(/[^a-z0-9+#.]+/)) {
+      if (word.length > 1) seen.add(word);
+    }
+  }
+  return [...seen].join(" ");
+};
+
+for (const t of tools) {
+  t.search = searchBlob([
+    t.name, t.what, t.category, t.domain, ...(t.notes ?? []),
+    t.priceDetail, t.buildVerdict, t.pricing, t.usefulness, t.linkLabel,
+  ]);
+}
+for (const s of starters) {
+  s.search = searchBlob([
+    s.name, s.summary, s.description, s.typeLabel,
+    ...(s.tags ?? []), ...(s.techStack ?? []), ...(s.keywords ?? []),
+    ...(s.whatYouGet ?? []), ...(s.install ?? []),
+  ]);
+}
+for (const r of resources) {
+  r.search = searchBlob([
+    r.name, r.takeaway, r.whatToDo, r.category, r.resourceType,
+    ...(r.notes ?? []), r.cost, r.domain,
+  ]);
+}
 
 const searchIndex = [
   ...tools.map((t) => ({
@@ -728,7 +760,7 @@ const searchIndex = [
     slug: t.slug,
     name: t.name,
     blurb: shorten(t.what),
-    text: deepText(t, t.what),
+    text: t.search,
     meta: t.category,
     badge: t.pricing,
     pick: isPick(t),
@@ -738,7 +770,7 @@ const searchIndex = [
     slug: s.slug,
     name: s.name,
     blurb: shorten(s.summary),
-    text: deepText(s, s.summary),
+    text: s.search,
     meta: s.typeLabel,
     badge: s.typeLabel,
     pick: s.recommended || s.featured,
@@ -748,7 +780,7 @@ const searchIndex = [
     slug: r.slug,
     name: r.name,
     blurb: shorten(r.takeaway),
-    text: deepText(r, r.takeaway),
+    text: r.search,
     meta: r.resourceType,
     badge: "Resource",
     pick: isPick(r),

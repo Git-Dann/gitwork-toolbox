@@ -137,11 +137,24 @@ const INDEX_FILES = [
   join(ROOT, "public", "search-index.json"),
 ];
 
+/** Same deduplicated word blob the other record types carry, so ⌘K treats them alike. */
+const designBlob = (app) => {
+  const seen = new Set();
+  for (const part of [app.name, app.category, app.summary, app.descriptor]) {
+    if (!part) continue;
+    for (const word of String(part).toLowerCase().split(/[^a-z0-9+#.]+/)) {
+      if (word.length > 1) seen.add(word);
+    }
+  }
+  return [...seen].join(" ");
+};
+
 const searchEntries = apps.map((app) => ({
   kind: "design",
   slug: app.slug,
   name: app.name,
   blurb: app.summary.replace(/`/g, "").slice(0, 150),
+  text: designBlob(app),
   meta: CATEGORY_LABEL[app.category] ?? app.category,
   badge: "DESIGN.md",
   pick: false,

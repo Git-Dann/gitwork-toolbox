@@ -48,6 +48,8 @@ export type Tool = AdminFlags &
   domain: string;
   icon: string | null;
   preview: string | null;
+  /** Every searchable field of this record, deduplicated to words. Never displayed. */
+  search: string;
 };
 
 export type Resource = AdminFlags &
@@ -68,6 +70,8 @@ export type Resource = AdminFlags &
   domain: string;
   icon: string | null;
   preview: string | null;
+  /** Every searchable field of this record, deduplicated to words. Never displayed. */
+  search: string;
 };
 
 export type Starter = AdminFlags &
@@ -79,6 +83,8 @@ export type Starter = AdminFlags &
   type: StarterType;
   typeLabel: string;
   tags: string[];
+  /** Every searchable field of this record, deduplicated to words. Never displayed. */
+  search: string;
   featured: boolean;
   whatYouGet: string[];
   install: string[];
@@ -160,6 +166,7 @@ export type ToolListItem = Pick<
   | "addedAt"
   | "icon"
   | "preview"
+  | "search"
 >;
 
 export type StarterListItem = Pick<
@@ -174,6 +181,7 @@ export type StarterListItem = Pick<
   | "recommended"
   | "approved"
   | "addedAt"
+  | "search"
 >;
 
 /** One row in the admin portal's editing table. */

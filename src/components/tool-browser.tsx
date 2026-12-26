@@ -16,6 +16,7 @@ export type ResourceListItem = {
   recommended: boolean;
   approved: boolean;
   icon: string | null;
+  search: string;
 };
 
 type Sort = "verdict" | "name" | "category";
@@ -225,7 +226,7 @@ export function ToolBrowser({
       if (hideDead && tool.linkStatus === "dead") return false;
       if (cat === OTHER && !thinCategories.has(tool.category)) return false;
       if (cat && cat !== OTHER && tool.category !== cat) return false;
-      return matchesTerms(`${tool.name} ${tool.what} ${tool.category} ${tool.domain}`, terms);
+      return matchesTerms(tool.search, terms);
     }).length;
   }, [tools, showLow, searching, group, pricing, verdict, hideDead, query, cat, thinCategories]);
 
@@ -273,10 +274,7 @@ export function ToolBrowser({
     return tools
       .filter((tool) => {
         if (!matches(tool)) return false;
-        return matchesTerms(
-          `${tool.name} ${tool.what} ${tool.category} ${tool.domain}`,
-          terms,
-        );
+        return matchesTerms(tool.search, terms);
       })
       .sort((a, b) => {
         // An explicit A–Z or Category choice wins; the default yields to the query.
@@ -305,7 +303,7 @@ export function ToolBrowser({
     return resources.filter(
       (resource) =>
         resource.group === group &&
-        matchesTerms(`${resource.name} ${resource.resourceType}`, terms),
+        matchesTerms(resource.search, terms),
     );
   }, [resources, group, cat, query]);
 

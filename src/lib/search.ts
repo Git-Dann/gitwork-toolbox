@@ -31,15 +31,24 @@ function variantsOf(term: string): string[] {
 }
 
 /**
- * Split a typed query into terms. Punctuation is trimmed from each end but kept
- * inside a word, so "next.js", "c++" and "shadcn/ui" survive as single terms
- * while a stray slash or comma drops out.
+ * Split a typed query into terms, on exactly the characters the build splits records
+ * on. The two have to agree or they can never meet: the indexed text holds no hyphens
+ * or slashes, so while this kept them "one-time", "copy-paste", "open-source",
+ * "design-to-code", "built-in" and "shadcn/ui" every one returned nothing.
+ *
+ * Splitting a hyphen is also the behaviour you want on its own terms — "copy-paste"
+ * becomes copy AND paste, which finds the row whether or not it wrote the hyphen.
+ *
+ * Dots and plus signs survive inside a term, so "next.js" and "c++" stay whole; a
+ * trailing dot is sentence punctuation and is dropped.
  */
+const SEPARATOR = /[^a-z0-9+#.]+/;
+
 export function parseQuery(query: string): Term[] {
   return query
     .toLowerCase()
-    .split(/\s+/)
-    .map((token) => token.replace(/^[^a-z0-9]+/, "").replace(/[^a-z0-9+#]+$/, ""))
+    .split(SEPARATOR)
+    .map((token) => token.replace(/^\.+/, "").replace(/\.+$/, ""))
     .filter(Boolean)
     .map((raw) => ({ raw, variants: variantsOf(raw) }));
 }

@@ -22,6 +22,7 @@ const listItems: StarterListItem[] = starters.map((starter) => ({
   recommended: starter.recommended,
   approved: starter.approved,
   addedAt: starter.addedAt,
+  search: starter.search,
 }));
 
 export default function StartersPage() {

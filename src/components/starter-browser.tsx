@@ -83,10 +83,7 @@ export function StarterBrowser({
       if (tag && !starter.tags.includes(tag)) return false;
       if (recommendedOnly && !starter.recommended) return false;
       if (featuredOnly && !starter.featured) return false;
-      return matchesTerms(
-        `${starter.name} ${starter.summary} ${starter.tags.join(" ")}`,
-        terms,
-      );
+      return matchesTerms(starter.search, terms);
     });
     return relevance ? [...rows].sort(relevance) : rows;
   }, [starters, query, type, tag, recommendedOnly, featuredOnly]);

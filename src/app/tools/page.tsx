@@ -24,6 +24,7 @@ const listItems: ToolListItem[] = tools.map((tool) => ({
   linkStatus: tool.linkStatus,
   linkLabel: tool.linkLabel,
   domain: tool.domain,
+  search: tool.search,
   recommended: tool.recommended,
   approved: tool.approved,
   pinned: tool.pinned,
@@ -40,6 +41,7 @@ const resourceItems = resources.map((resource) => ({
   recommended: resource.recommended,
   approved: resource.approved,
   icon: resource.icon,
+  search: resource.search,
 }));
 
 export default function ToolsPage() {
