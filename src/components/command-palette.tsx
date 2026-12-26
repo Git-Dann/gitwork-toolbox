@@ -95,7 +95,13 @@ export function CommandPalette({
     const terms = parseQuery(query);
     if (!terms.length) return entries.filter((entry) => entry.pick).slice(0, 12);
     return entries
-      .map((entry) => ({ entry, value: scoreTerms(entry, terms) }))
+      .map((entry) => ({
+        entry,
+        value: scoreTerms(
+          { name: entry.name, meta: entry.meta, blurb: `${entry.blurb} ${entry.text ?? ""}` },
+          terms,
+        ),
+      }))
       .filter((row) => row.value > 0)
       .sort(
         (a, b) =>

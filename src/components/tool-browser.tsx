@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CompactRow, ToolCard, ToolRow } from "@/components/cards";
 import { SearchField, Select, useFilterWriter } from "@/components/filter-ui";
-import { matchesTerms, parseQuery } from "@/lib/search";
+import { byRelevance, matchesTerms, parseQuery } from "@/lib/search";
 import type { Group, ToolListItem } from "@/lib/types";
 
 /** Resources share the same areas as tools, so an area view lists both. */
@@ -105,6 +105,14 @@ export function ToolBrowser({
   const lastWritten = useRef<string | null>(null);
   const write = useFilterWriter("/tools");
 
+  /**
+   * Browsing is curated; searching is not. The low-rating default exists so the list
+   * reads as a shelf rather than a dump, but it also made 55 listed tools unfindable by
+   * their own name — searching "Storyset" returned nothing while Storyset sat on the
+   * site. Typing a query is an explicit request, so it reaches everything.
+   */
+  const searching = query.trim().length > 0;
+
   // Mirror search and sort back into the URL without stamping on the rail's filters.
   useEffect(() => {
     const next = new URLSearchParams(params.toString());
@@ -137,11 +145,11 @@ export function ToolBrowser({
       if (verdict === "recommended" && !tool.recommended) continue;
       if (verdict === "approved" && !tool.approved) continue;
       if (hideDead && tool.linkStatus === "dead") continue;
-      if (!showLow && LOW_VALUE.has(tool.usefulness)) continue;
+      if (!showLow && !searching && LOW_VALUE.has(tool.usefulness)) continue;
       counts.set(tool.category, (counts.get(tool.category) ?? 0) + 1);
     }
     return counts;
-  }, [tools, group, pricing, verdict, hideDead, showLow]);
+  }, [tools, group, pricing, verdict, hideDead, showLow, searching]);
 
   /**
    * 24 of the 69 categories hold a single tool, so a flat category list is mostly dead
@@ -168,12 +176,12 @@ export function ToolBrowser({
         if (v === "recommended" && !tool.recommended) return false;
         if (v === "approved" && !tool.approved) return false;
         if (hideDead && tool.linkStatus === "dead") return false;
-        if (!showLow && LOW_VALUE.has(tool.usefulness)) return false;
+        if (!showLow && !searching && LOW_VALUE.has(tool.usefulness)) return false;
         if (c === OTHER && !thinCategories.has(tool.category)) return false;
         if (c && c !== OTHER && tool.category !== c) return false;
         return true;
       },
-    [group, pricing, verdict, hideDead, cat, showLow, thinCategories],
+    [group, pricing, verdict, hideDead, cat, showLow, thinCategories, searching],
   );
 
   const countWith = (over: { group?: string; pricing?: string; verdict?: string; cat?: string }) =>
@@ -206,7 +214,7 @@ export function ToolBrowser({
    * applied. Shown as the toggle label, so the filter is never silently subtracting.
    */
   const lowHidden = useMemo(() => {
-    if (showLow) return 0;
+    if (showLow || searching) return 0;
     const terms = parseQuery(query);
     return tools.filter((tool) => {
       if (!LOW_VALUE.has(tool.usefulness)) return false;
@@ -219,7 +227,7 @@ export function ToolBrowser({
       if (cat && cat !== OTHER && tool.category !== cat) return false;
       return matchesTerms(`${tool.name} ${tool.what} ${tool.category} ${tool.domain}`, terms);
     }).length;
-  }, [tools, showLow, group, pricing, verdict, hideDead, query, cat, thinCategories]);
+  }, [tools, showLow, searching, group, pricing, verdict, hideDead, query, cat, thinCategories]);
 
   const areaOptions = useMemo(() => {
     // An area holding only resources still leads somewhere — the area view lists them
@@ -256,6 +264,12 @@ export function ToolBrowser({
 
   const filtered = useMemo(() => {
     const terms = parseQuery(query);
+    const relevance = terms.length
+      ? byRelevance<ToolListItem>(
+          (tool) => ({ name: tool.name, meta: tool.category, blurb: tool.what }),
+          terms,
+        )
+      : null;
     return tools
       .filter((tool) => {
         if (!matches(tool)) return false;
@@ -265,6 +279,11 @@ export function ToolBrowser({
         );
       })
       .sort((a, b) => {
+        // An explicit A–Z or Category choice wins; the default yields to the query.
+        if (relevance && sort === "verdict") {
+          const byScore = relevance(a, b);
+          if (byScore) return byScore;
+        }
         if (sort === "name") return a.name.localeCompare(b.name);
         if (sort === "category") {
           return a.category.localeCompare(b.category) || a.name.localeCompare(b.name);
@@ -339,7 +358,10 @@ export function ToolBrowser({
             ariaLabel="Sort"
             value={sort}
             onChange={(value) => setSort(value as Sort)}
-            options={SORTS.map((s) => ({ ...s, label: `Sort: ${s.label}` }))}
+            options={SORTS.map((s) => ({
+              ...s,
+              label: `Sort: ${s.value === "verdict" && searching ? "Best match" : s.label}`,
+            }))}
           />
         </div>
       </div>

@@ -82,6 +82,27 @@ export function matchesTerms(haystack: string, terms: Term[]): boolean {
  * a name that carries part of it, which beats a hit in the category, which
  * beats a hit in the body text.
  */
+/**
+ * Order for a list that is being searched. Without this the tools page filtered on the
+ * query and then sorted by verdict, so searching "figma" put Flaude first and Figma
+ * second — the thing you named losing to the thing we rated higher.
+ */
+export function byRelevance<T>(
+  fields: (item: T) => { name: string; meta?: string; blurb?: string },
+  terms: Term[],
+) {
+  const cache = new Map<T, number>();
+  const score = (item: T) => {
+    let value = cache.get(item);
+    if (value === undefined) {
+      value = scoreTerms(fields(item), terms);
+      cache.set(item, value);
+    }
+    return value;
+  };
+  return (a: T, b: T) => score(b) - score(a);
+}
+
 export function scoreTerms(
   fields: { name: string; meta?: string; blurb?: string },
   terms: Term[],

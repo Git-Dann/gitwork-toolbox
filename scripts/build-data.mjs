@@ -709,12 +709,26 @@ const shorten = (value, max = 130) => {
 
 const isPick = (item) => item.recommended || item.usefulness === "High";
 
+/**
+ * The text the command palette searches but never shows: the untruncated description
+ * plus our own notes and the real pricing. Those notes are the most considered writing
+ * on the site — licence terms, who maintains it, what will bite on client work — and
+ * until now none of it was findable. "MIT licence" and "single maintainer" both matched
+ * nothing while describing 22 and 11 tools respectively.
+ *
+ * It roughly doubles the index, 62KB to 151KB over the wire. The index is fetched on the
+ * first ⌘K and cached, so nobody pays for it by loading a page.
+ */
+const deepText = (item, summary) =>
+  clean([summary, ...(item.notes ?? []), item.priceDetail, item.whatToDo].filter(Boolean).join(" "));
+
 const searchIndex = [
   ...tools.map((t) => ({
     kind: "tool",
     slug: t.slug,
     name: t.name,
     blurb: shorten(t.what),
+    text: deepText(t, t.what),
     meta: t.category,
     badge: t.pricing,
     pick: isPick(t),
@@ -724,6 +738,7 @@ const searchIndex = [
     slug: s.slug,
     name: s.name,
     blurb: shorten(s.summary),
+    text: deepText(s, s.summary),
     meta: s.typeLabel,
     badge: s.typeLabel,
     pick: s.recommended || s.featured,
@@ -733,6 +748,7 @@ const searchIndex = [
     slug: r.slug,
     name: r.name,
     blurb: shorten(r.takeaway),
+    text: deepText(r, r.takeaway),
     meta: r.resourceType,
     badge: "Resource",
     pick: isPick(r),

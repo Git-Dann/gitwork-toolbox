@@ -121,6 +121,8 @@ export type SearchEntry = {
   slug: string;
   name: string;
   blurb: string;
+  /** Searched but never displayed: full description, our notes, real pricing. */
+  text?: string;
   meta: string;
   badge: string;
   pick: boolean;

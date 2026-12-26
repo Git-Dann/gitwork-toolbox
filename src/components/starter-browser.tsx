@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { StarterCard, StarterRow } from "@/components/cards";
 import { SearchField, Select, useFilterWriter } from "@/components/filter-ui";
-import { matchesTerms, parseQuery } from "@/lib/search";
+import { byRelevance, matchesTerms, parseQuery } from "@/lib/search";
 import type { StarterListItem, Tag } from "@/lib/types";
 
 const PAGE = 36;
@@ -72,7 +72,13 @@ export function StarterBrowser({
 
   const filtered = useMemo(() => {
     const terms = parseQuery(query);
-    return starters.filter((starter) => {
+    const relevance = terms.length
+      ? byRelevance<StarterListItem>(
+          (starter) => ({ name: starter.name, meta: starter.typeLabel, blurb: starter.summary }),
+          terms,
+        )
+      : null;
+    const rows = starters.filter((starter) => {
       if (type && starter.type !== type) return false;
       if (tag && !starter.tags.includes(tag)) return false;
       if (recommendedOnly && !starter.recommended) return false;
@@ -82,6 +88,7 @@ export function StarterBrowser({
         terms,
       );
     });
+    return relevance ? [...rows].sort(relevance) : rows;
   }, [starters, query, type, tag, recommendedOnly, featuredOnly]);
 
   const labelFor = (value: string) => tags.find((item) => item.tag === value)?.label ?? value;
