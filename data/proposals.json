@@ -59212,6 +59212,279 @@
         "source": 0,
         "relevance": 0
       }
+    },
+    {
+      "url": "https://github.com/meta/astryx#readme",
+      "host": "github.com",
+      "name": "@astryxdesign/core",
+      "discoveredVia": "npm",
+      "sourceCategory": "npm / design-system",
+      "kindHint": "tool",
+      "signal": 4,
+      "claim": "The Astryx component library: accessible, themeable React components with built-in spacing, dark mode, and StyleX styling.",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://github.com/meta/astryx#readme",
+        "finalUrl": "https://github.com/meta/astryx",
+        "status": 200,
+        "reachable": true,
+        "title": "GitHub - meta/astryx: An open source design system that&#39;s fully customizable and agent ready · GitHub",
+        "description": "An open source design system that&#39;s fully customizable and agent ready - meta/astryx",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$ 0",
+            "context": "y. Start free for 30 days Compare plans Free The basics for individuals and organizations $ 0 USD Create a free organization Includes: Unlimited public/private repositories Dependa"
+          },
+          {
+            "figure": "$ 4",
+            "context": "ode anywhere on any device. Team Advanced collaboration for individuals and organizations $ 4 USD per user / month Continue with Team Everything from Free, plus: Access to GitHub C"
+          },
+          {
+            "figure": "$ 21",
+            "context": "triage rules. Recommended Enterprise AI-powered development, governed at enterprise scale $ 21 USD per user / month Start a free trial Contact Sales GitHub Enterprise now includes "
+          },
+          {
+            "figure": "$0.18",
+            "context": "ind and fix vulnerabilities and leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copil"
+          },
+          {
+            "figure": "$0.07",
+            "context": "d leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copilot agent workflows in isolated"
+          },
+          {
+            "figure": "$5",
+            "context": "ows in isolated, resumable cloud environments. See pricing details Git Large File Storage $5 per month for 50 GB bandwidth and 50 GB of storage. Learn more GitHub Code Quality Fix "
+          },
+          {
+            "figure": "$0",
+            "context": ", etc. Free hours are assigned to personal accounts, rather than free organizations. Free $0 spend limit With policies and controls Team Ability to increase spend limit Enterprise "
+          },
+          {
+            "figure": "$4",
+            "context": " you control – including making changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Show description Track bugs, enhanc"
+          },
+          {
+            "figure": "$21",
+            "context": "ng changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Show description Track bugs, enhancements, and other requests, p"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": "MIT",
+        "body": "GitHub - meta/astryx: An open source design system that s fully customizable and agent ready · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors De",
+        "openSource": true
+      },
+      "repo": {
+        "status": 401
+      },
+      "status": "rejected",
+      "assessedAt": "2026-12-27T11:55:16.824Z",
+      "npm": {
+        "name": "@astryxdesign/core",
+        "monthly": 3929553,
+        "licence": "MIT",
+        "publishedAt": "2026-12-25T17:35:24.642Z"
+      },
+      "rejectedReason": "already listed",
+      "decidedAt": "2026-12-27T11:57:00.989Z",
+      "decidedBy": "triage"
+    },
+    {
+      "url": "https://github.com/dequelabs/axe-core-npm#readme",
+      "host": "github.com",
+      "name": "@axe-core/playwright",
+      "discoveredVia": "npm",
+      "sourceCategory": "npm / accessibility",
+      "kindHint": "tool",
+      "signal": 4,
+      "claim": "Provides a method to inject and analyze web pages using axe",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://github.com/dequelabs/axe-core-npm#readme",
+        "finalUrl": "https://github.com/dequelabs/axe-core-npm",
+        "status": 200,
+        "reachable": true,
+        "title": "GitHub - dequelabs/axe-core-npm · GitHub",
+        "description": "Contribute to dequelabs/axe-core-npm development by creating an account on GitHub.",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$ 0",
+            "context": "y. Start free for 30 days Compare plans Free The basics for individuals and organizations $ 0 USD Create a free organization Includes: Unlimited public/private repositories Dependa"
+          },
+          {
+            "figure": "$ 4",
+            "context": "ode anywhere on any device. Team Advanced collaboration for individuals and organizations $ 4 USD per user / month Continue with Team Everything from Free, plus: Access to GitHub C"
+          },
+          {
+            "figure": "$ 21",
+            "context": "triage rules. Recommended Enterprise AI-powered development, governed at enterprise scale $ 21 USD per user / month Start a free trial Contact Sales GitHub Enterprise now includes "
+          },
+          {
+            "figure": "$0.18",
+            "context": "ind and fix vulnerabilities and leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copil"
+          },
+          {
+            "figure": "$0.07",
+            "context": "d leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copilot agent workflows in isolated"
+          },
+          {
+            "figure": "$5",
+            "context": "ows in isolated, resumable cloud environments. See pricing details Git Large File Storage $5 per month for 50 GB bandwidth and 50 GB of storage. Learn more GitHub Code Quality Fix "
+          },
+          {
+            "figure": "$0",
+            "context": ", etc. Free hours are assigned to personal accounts, rather than free organizations. Free $0 spend limit With policies and controls Team Ability to increase spend limit Enterprise "
+          },
+          {
+            "figure": "$4",
+            "context": " you control – including making changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Show description Track bugs, enhanc"
+          },
+          {
+            "figure": "$21",
+            "context": "ng changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Show description Track bugs, enhancements, and other requests, p"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": "MPL-2.0",
+        "body": "GitHub - dequelabs/axe-core-npm · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the late",
+        "openSource": true
+      },
+      "repo": {
+        "status": 401
+      },
+      "status": "rejected",
+      "assessedAt": "2026-12-27T11:55:16.849Z",
+      "npm": {
+        "name": "@axe-core/playwright",
+        "monthly": 132782890,
+        "licence": "MPL-2.0",
+        "publishedAt": "2026-11-24T15:59:38.852Z"
+      },
+      "rejectedReason": "already listed",
+      "decidedAt": "2026-12-27T11:57:00.989Z",
+      "decidedBy": "triage"
+    },
+    {
+      "url": "https://github.com/bytebase/dbhub#readme",
+      "host": "github.com",
+      "name": "@bytebase/dbhub",
+      "discoveredVia": "npm",
+      "sourceCategory": "npm / mcp-server",
+      "kindHint": "tool",
+      "signal": 4,
+      "claim": "Token-efficient database MCP server for PostgreSQL, MySQL, and other SQL databases",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://github.com/bytebase/dbhub#readme",
+        "finalUrl": "https://github.com/bytebase/dbhub",
+        "status": 200,
+        "reachable": true,
+        "title": "GitHub - bytebase/dbhub: Token conscious database MCP server for Postgres, MySQL, SQL Server, Oracle, MariaDB, SQLite, ClickHouse, DuckDB, MongoDB · GitHub",
+        "description": "Token conscious database MCP server for Postgres, MySQL, SQL Server, Oracle, MariaDB, SQLite, ClickHouse, DuckDB, MongoDB - bytebase/dbhub",
+        "priceSource": "/pricing",
+        "figures": [
+          {
+            "figure": "$ 0",
+            "context": "y. Start free for 30 days Compare plans Free The basics for individuals and organizations $ 0 USD Create a free organization Includes: Unlimited public/private repositories Dependa"
+          },
+          {
+            "figure": "$ 4",
+            "context": "ode anywhere on any device. Team Advanced collaboration for individuals and organizations $ 4 USD per user / month Continue with Team Everything from Free, plus: Access to GitHub C"
+          },
+          {
+            "figure": "$ 21",
+            "context": "triage rules. Recommended Enterprise AI-powered development, governed at enterprise scale $ 21 USD per user / month Start a free trial Contact Sales GitHub Enterprise now includes "
+          },
+          {
+            "figure": "$0.18",
+            "context": "ind and fix vulnerabilities and leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copil"
+          },
+          {
+            "figure": "$0.07",
+            "context": "d leaked secrets. See pricing GitHub Codespaces Starting at $0.18 per hour of compute and $0.07 per GB of storage. Learn more GitHub sandbox Run Copilot agent workflows in isolated"
+          },
+          {
+            "figure": "$5",
+            "context": "ows in isolated, resumable cloud environments. See pricing details Git Large File Storage $5 per month for 50 GB bandwidth and 50 GB of storage. Learn more GitHub Code Quality Fix "
+          },
+          {
+            "figure": "$0",
+            "context": ", etc. Free hours are assigned to personal accounts, rather than free organizations. Free $0 spend limit With policies and controls Team Ability to increase spend limit Enterprise "
+          },
+          {
+            "figure": "$4",
+            "context": " you control – including making changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Show description Track bugs, enhanc"
+          },
+          {
+            "figure": "$21",
+            "context": "ng changes and opening issues. Free Unlimited Unlimited Team $4 per user/month Enterprise $21 per user/month Issues Show description Track bugs, enhancements, and other requests, p"
+          }
+        ],
+        "mentionsFree": true,
+        "licence": "MIT",
+        "body": "GitHub - bytebase/dbhub: Token conscious database MCP server for Postgres, MySQL, SQL Server, Oracle, MariaDB, SQLite, ClickHouse, DuckDB, MongoDB · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot ",
+        "openSource": true
+      },
+      "repo": {
+        "status": 401
+      },
+      "status": "rejected",
+      "assessedAt": "2026-12-27T11:55:16.887Z",
+      "npm": {
+        "name": "@bytebase/dbhub",
+        "monthly": 3019078,
+        "licence": "MIT",
+        "publishedAt": "2026-12-27T09:45:55.627Z"
+      },
+      "rejectedReason": "already listed",
+      "decidedAt": "2026-12-27T11:57:00.989Z",
+      "decidedBy": "triage"
+    },
+    {
+      "url": "https://c15t.com",
+      "host": "c15t.com",
+      "name": "@c15t/ui",
+      "discoveredVia": "npm",
+      "sourceCategory": "npm / headless-ui",
+      "kindHint": "tool",
+      "signal": 4,
+      "claim": "Framework-agnostic UI primitives, CSS and theme tokens behind the c15t React, Vue, Svelte and Astro components.",
+      "claimedTier": null,
+      "evidence": {
+        "url": "https://c15t.com",
+        "finalUrl": "https://c15t.com/",
+        "status": 200,
+        "reachable": true,
+        "title": "c15t: The open standard for cookie banners",
+        "description": "c15t is the open-source community edition of Inth",
+        "priceSource": "homepage",
+        "figures": [],
+        "mentionsFree": false,
+        "licence": "Apache 2.0",
+        "body": "c15t: The open standard for cookie banners Skip to main content c15t Frameworks Next.js TanStack Start React Nuxt Vue Astro Svelte SvelteKit HTML JavaScript All frameworks Integrations Web analytics Plausible Analytics Fathom Analytics Umami Analytics Vercel Analytics Google Tag Cloudflare Web Analytics Matomo Analytics Adobe Analytics Ahrefs Analytics Databuddy Pirsch Rybbit Analytics O OneDollarStats Promptwatch Product analytics PostHog Mixpanel Amplitude Heap Replay and monitoring Microsoft Clarity Hotjar LogRocket Sentry Vercel Speed Insights Ads and growth Meta Pixel TikTok Pixel Klaviyo Clearbit LinkedIn Insight Tag Microsoft UET Pinterest Tag Reddit Pixel Snapchat Pixel X Pixel OpenA",
+        "openSource": true
+      },
+      "repo": null,
+      "status": "pending",
+      "assessedAt": "2026-12-27T11:55:17.266Z",
+      "npm": {
+        "name": "@c15t/ui",
+        "monthly": 1646312,
+        "licence": "Apache-2.0",
+        "publishedAt": "2026-12-23T12:48:20.323Z"
+      },
+      "score": 69,
+      "scoreParts": {
+        "reachable": 10,
+        "describes": 8,
+        "licence": 5,
+        "pricing": 0,
+        "openSource": 6,
+        "adoption": 24.1238410783426,
+        "source": 4,
+        "relevance": 12
+      }
     }
   ]
 }
