@@ -109,6 +109,18 @@ export function score(proposal, { now = Date.now() } = {}) {
   parts.pricing = evidence.figures?.length ? 10 : evidence.mentionsFree ? 5 : 0;
   parts.openSource = evidence.openSource ? 6 : 0;
 
+  // Adoption, where we could confirm it. This was the queue's blindest spot: a library
+  // whose homepage is its own domain earned no repo points, so Material UI at 62 million
+  // installs a month ranked below Show HN posts from that week with no users at all.
+  // Log-scaled, because 1k against 10k matters and 10M against 60M does not.
+  if (proposal.npm?.monthly) {
+    // Scaled from a floor of 1,000 a month rather than from zero. Plain log scaling gave
+    // a package on 4,700 downloads 22 points of a possible 30 — nearly level with one on
+    // 14 million — and under about a thousand you are looking at the author's own CI
+    // rather than anybody using it.
+    parts.adoption = clamp((Math.log10(proposal.npm.monthly) - 3) * 7.5, 0, 30);
+  }
+
   parts.source = SOURCE_WEIGHT[proposal.discoveredVia] ?? 4;
 
   const text = `${evidence.title ?? ""} ${evidence.description ?? ""} ${evidence.body ?? ""} ${proposal.name ?? ""}`;

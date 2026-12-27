@@ -197,3 +197,44 @@ export async function pooled(items, worker, limit = 8) {
   await Promise.all(runners);
   return results;
 }
+
+/**
+ * Adoption, which is the signal the queue was blindest to. A candidate whose homepage is
+ * its own domain earned no repo points at all, so Material UI — 62 million installs a
+ * month — ranked below Show HN posts from that week with no users.
+ *
+ * Matching is by homepage host rather than by name: npm search on a word returns anything
+ * that mentions it, and a package claiming a site it does not own is the one failure mode
+ * worth designing out. Returns null when nothing matches confidently.
+ */
+export async function readNpmByHost(name, host) {
+  if (!name || !host) return null;
+  const query = encodeURIComponent(String(name).slice(0, 60));
+  const search = await get(`https://registry.npmjs.org/-/v1/search?text=${query}&size=8`, 12000);
+  if (search.status !== 200) return null;
+  let objects = [];
+  try {
+    objects = JSON.parse(search.text).objects ?? [];
+  } catch {
+    return null;
+  }
+  const target = String(host).replace(/^www\./, "").toLowerCase();
+  const hit = objects.find((object) => {
+    for (const link of [object.package?.links?.homepage, object.package?.links?.repository]) {
+      if (!link) continue;
+      try {
+        if (new URL(link).hostname.replace(/^www\./, "").toLowerCase() === target) return true;
+      } catch {
+        /* a package with a malformed link simply does not match */
+      }
+    }
+    return false;
+  });
+  if (!hit) return null;
+  return {
+    name: hit.package.name,
+    monthly: hit.downloads?.monthly ?? 0,
+    licence: hit.package.license ?? null,
+    publishedAt: hit.package.date ?? null,
+  };
+}

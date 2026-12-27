@@ -15,6 +15,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { score, autoReject, listedHosts } from "./lib/score.mjs";
+import { readNpmByHost, pooled } from "./lib/probe.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((arg) => {
@@ -36,6 +37,32 @@ const known = listedHosts({
 let rejected = 0;
 let scored = 0;
 const reasons = {};
+
+/**
+ * Look up adoption before scoring, but only for the head of the queue — one search per
+ * candidate across 863 of them is a lot of requests for rows nobody will reach. The head
+ * is where the ranking has to be right.
+ */
+const ENRICH = Number(args.enrich ?? 200);
+
+const pendingNow = proposals.entries.filter((entry) => (entry.status ?? "pending") === "pending");
+const provisional = [...pendingNow]
+  .sort((a, b) => score(b).total - score(a).total)
+  .slice(0, ENRICH)
+  .filter((entry) => entry.npm === undefined);
+
+if (provisional.length) {
+  console.log(`looking up adoption for the top ${provisional.length}…`);
+  await pooled(
+    provisional,
+    async (entry) => {
+      // null is a real answer — "no package owns this host" — and storing it stops the
+      // lookup repeating every week for the same row.
+      entry.npm = await readNpmByHost(entry.name, entry.host);
+    },
+    6,
+  );
+}
 
 for (const proposal of proposals.entries) {
   if ((proposal.status ?? "pending") !== "pending") continue;
