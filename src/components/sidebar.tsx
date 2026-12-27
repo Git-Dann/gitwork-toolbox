@@ -38,6 +38,8 @@ export function Sidebar({ counts, designApps }: SidebarData) {
     { href: "/resources", label: "Resources", count: counts.resources },
     { href: "/design-md", label: "DESIGN.md", count: designApps },
     { href: "/collections", label: "Collections" },
+    // Last, and without a count: it is a way to use the shelf, not a part of it.
+    { href: "/mcp", label: "Use in your AI" },
   ];
 
   const isActive = (href: string) => {
