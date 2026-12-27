@@ -64,8 +64,11 @@ function gaps() {
     entry.ratio = entry.cover / entry.tools;
   }
 
+  // Eight tools, not four. Below that the ranking is noise: a four-tool category reached
+  // the top only because the second half of its name happens to be a rare word in starter
+  // summaries, not because anything is missing. Eight means the research is real.
   return [...byCategory]
-    .filter(([, entry]) => entry.tools >= 4)
+    .filter(([, entry]) => entry.tools >= 8)
     .sort((a, b) => a[1].ratio - b[1].ratio)
     .map(([category, entry]) => ({ category, tools: entry.tools, starterMentions: entry.cover }));
 }
