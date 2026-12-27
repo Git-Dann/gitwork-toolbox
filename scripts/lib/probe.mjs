@@ -13,9 +13,16 @@ const UA =
 export async function get(url, timeout = 15000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
+  // Unauthenticated the GitHub API allows 60 requests an hour, which is why repo health is
+  // missing from most of the queue — and repo health is most of what the score is made of.
+  // In Actions GITHUB_TOKEN costs nothing and lifts the ceiling to 5,000.
+  const auth =
+    process.env.GITHUB_TOKEN && url.startsWith("https://api.github.com/")
+      ? { Authorization: "Bearer " + process.env.GITHUB_TOKEN }
+      : {};
   try {
     const response = await fetch(url, {
-      headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,*/*" },
+      headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,*/*", ...auth },
       redirect: "follow",
       signal: controller.signal,
     });

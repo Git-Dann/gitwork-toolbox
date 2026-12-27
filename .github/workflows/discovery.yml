@@ -38,6 +38,13 @@ jobs:
 
       - name: Read them
         run: node scripts/assess.mjs --limit=${{ inputs.limit || '60' }} --concurrency=8
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Scores what is pending and drops what needs no person: a 404, an archived repo,
+      # a host already on the site. Without this the queue only ever grows.
+      - name: Score and auto-reject
+        run: npm run triage
 
       - name: Commit the queue
         run: |
@@ -49,5 +56,6 @@ jobs:
             exit 0
           fi
           pending=$(node -e "const p=require('./data/proposals.json');console.log(p.entries.filter(e=>e.status==='pending').length)")
-          git commit -m "Discovery sweep: $pending awaiting review in /admin"
+          best=$(node -e "const p=require('./data/proposals.json');const s=p.entries.filter(e=>e.status==='pending').map(e=>e.score||0).sort((a,b)=>b-a);console.log(s[0]||0)")
+          git commit -m "Discovery sweep: $pending pending in /admin, best scores $best"
           git push

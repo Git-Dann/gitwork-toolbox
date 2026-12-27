@@ -1,0 +1,58 @@
+name: Re-verify the shelf
+
+# Discovery keeps the shelf growing; this keeps it true. Every entry was read once, on the
+# day it was added, and then never again — so a tool since acquired, abandoned or switched
+# off still reads as live. This re-reads what we listed and records where the record and
+# the world now disagree.
+#
+# It changes no entry and publishes nothing. A drifted listing needs rewriting by someone
+# who can read the new page, not a field patched by a regex.
+on:
+  schedule:
+    # Thursday 07:00 UTC — deliberately not Monday, so it does not land in the same commit
+    # as the discovery sweep and make either one harder to read.
+    - cron: "0 7 * * 4"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "How many entries to re-read this run (oldest-checked first)"
+        required: false
+        default: "120"
+
+permissions:
+  contents: write
+
+jobs:
+  reverify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # It re-reads the generated data, so that has to be current.
+      - run: npm run data
+
+      - name: Re-read listed entries
+        run: node scripts/reverify.mjs --limit=${{ inputs.limit || '120' }} --concurrency=6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit the health report
+        run: |
+          git config user.name "toolbox-reverify"
+          git config user.email "noreply@gitwork.co.uk"
+          git add data/health.json
+          if git diff --staged --quiet; then
+            echo "nothing changed since the last pass"
+            exit 0
+          fi
+          dead=$(node -e "const h=require('./data/health.json');console.log(h.entries.filter(e=>e.findings.some(f=>f.level==='dead')).length)")
+          total=$(node -e "const h=require('./data/health.json');console.log(h.entries.length)")
+          git commit -m "Re-verify: $total entries need a look, $dead of them dead"
+          git push

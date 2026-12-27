@@ -10,6 +10,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "discover": "node scripts/discover.mjs",
+    "triage": "node scripts/triage.mjs",
+    "reverify": "node scripts/reverify.mjs",
     "assess": "node scripts/assess.mjs",
     "foundry-sync": "node scripts/foundry-sync.mjs",
     "icons": "node scripts/fetch-icons.mjs",

@@ -1,13 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Select } from "@/components/filter-ui";
 import { Badge } from "@/components/ui";
 import { matchesTerms, parseQuery } from "@/lib/search";
 
+const PAGE = 40;
+
 export type QueueItem = {
   url: string;
   name: string;
+  /** Triage score, 0–100. Null for anything queued before triage ran. */
+  score: number | null;
   host: string | null;
   discoveredVia: string;
   sourceCategory: string | null;
@@ -34,6 +38,7 @@ export type QueueItem = {
 export function ProposalQueue({ items, canSave }: { items: QueueItem[]; canSave: boolean }) {
   const [decisions, setDecisions] = useState<Record<string, "approve" | "reject">>({});
   const [source, setSource] = useState("");
+  const [limit, setLimit] = useState(PAGE);
   const [query, setQuery] = useState("");
   const [state, setState] = useState<{ busy: boolean; message?: string; error?: string }>({
     busy: false,
@@ -52,6 +57,8 @@ export function ProposalQueue({ items, canSave }: { items: QueueItem[]; canSave:
         matchesTerms(`${item.name} ${item.host ?? ""} ${item.description}`, terms),
     );
   }, [items, source, query]);
+
+  useEffect(() => setLimit(PAGE), [source, query]);
 
   const pendingCount = Object.keys(decisions).length;
 
@@ -137,7 +144,7 @@ export function ProposalQueue({ items, canSave }: { items: QueueItem[]; canSave:
       </div>
 
       <div className="mt-5 space-y-3">
-        {visible.slice(0, 60).map((item) => {
+        {visible.slice(0, limit).map((item) => {
           const decision = decisions[item.url];
           return (
             <div key={item.url} className="surface p-4">
@@ -151,7 +158,18 @@ export function ProposalQueue({ items, canSave }: { items: QueueItem[]; canSave:
                   >
                     {item.name} ↗
                   </a>
-                  <p className="mt-0.5 font-mono text-[11px] text-mute">{item.host}</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-mute">
+                    {item.score != null ? (
+                      <span
+                        className="mr-2 rounded-full px-1.5 py-px"
+                        style={{ background: "var(--accent-wash)", color: "var(--accent-soft)" }}
+                        title="Triage score out of 100"
+                      >
+                        {item.score}
+                      </span>
+                    ) : null}
+                    {item.host}
+                  </p>
                 </div>
                 <div className="flex shrink-0 gap-2">
                   <button
@@ -215,10 +233,20 @@ export function ProposalQueue({ items, canSave }: { items: QueueItem[]; canSave:
         })}
       </div>
 
-      {visible.length > 60 ? (
-        <p className="label mt-5 text-center text-mute">
-          Showing 60 of {visible.length}. Decide these, publish, and the rest move up.
-        </p>
+      {visible.length > limit ? (
+        <div className="mt-6 flex flex-col items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setLimit((value) => value + PAGE)}
+            className="rounded-full px-5 py-2.5 text-sm transition-opacity hover:opacity-85"
+            style={{ background: "var(--accent)", color: "var(--on-accent)" }}
+          >
+            Load {Math.min(PAGE, visible.length - limit)} more
+          </button>
+          <p className="label text-mute">
+            Showing {limit} of {visible.length}, best first
+          </p>
+        </div>
       ) : null}
     </div>
   );

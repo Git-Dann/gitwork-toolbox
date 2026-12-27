@@ -241,6 +241,53 @@ const sources = {
     return out;
   },
 
+  /**
+   * npm, searched by the keywords our work actually uses. Higher signal than a directory
+   * for two reasons a listing page cannot give: real download counts, and a last-publish
+   * date. Toolfolio is 46% of everything the sweep has ever queued and carries neither.
+   */
+  async npm() {
+    const keywords = [
+      "react-components", "design-system", "design-tokens", "tailwindcss",
+      "animation", "figma", "mcp-server", "accessibility", "svg", "headless-ui",
+    ];
+    const year = Date.now() - 365 * 86400000;
+    const out = [];
+    for (const keyword of keywords) {
+      const response = await get(
+        `https://registry.npmjs.org/-/v1/search?text=keywords:${keyword}&size=10&popularity=1.0`,
+        14000,
+      );
+      if (response.status !== 200) {
+        console.log(`  npm: ${keyword} → ${response.status}, skipped`);
+        continue;
+      }
+      try {
+        for (const item of JSON.parse(response.text).objects ?? []) {
+          const pkg = item.package ?? {};
+          const monthly = item.downloads?.monthly ?? 0;
+          // A package nobody installs, or nobody has published to in a year, is not a
+          // thing to put in front of a person.
+          if (monthly < 2000) continue;
+          if (pkg.date && Date.parse(pkg.date) < year) continue;
+          const url = pkg.links?.homepage ?? pkg.links?.repository ?? pkg.links?.npm;
+          if (!url) continue;
+          out.push({
+            url,
+            name: pkg.name,
+            source: "npm",
+            sourceCategory: `npm / ${keyword}`,
+            claim: pkg.description ?? null,
+            signal: 2 + Math.min(2, Math.floor(monthly / 250000)),
+          });
+        }
+      } catch {
+        /* a malformed response is skipped rather than ending the sweep */
+      }
+    }
+    return out;
+  },
+
   /** Show HN — where a lot of genuinely good developer tools land first. */
   async ["show-hn"]() {
     const response = await get(

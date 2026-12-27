@@ -8,7 +8,8 @@ import { COOKIE, authConfigured, githubConfigured, readToken } from "@/lib/admin
 import { groups, resources, starters, tools } from "@/lib/data";
 import type { AdminItem } from "@/lib/types";
 import proposalsJson from "@/../data/proposals.json";
-import type { ProposalsFile } from "@/lib/proposals";
+import healthJson from "@/../data/health.json";
+import type { HealthFile, ProposalsFile } from "@/lib/proposals";
 
 export const metadata: Metadata = { title: "Admin" };
 
@@ -59,10 +60,14 @@ const items: AdminItem[] = [
 /** Pending only — decided proposals stay in the file as the record of what was ruled out. */
 const queue: QueueItem[] = ((proposalsJson as ProposalsFile).entries ?? [])
   .filter((entry) => entry.status === "pending")
-  .sort((a, b) => b.signal - a.signal || a.name.localeCompare(b.name))
+  // Ranked by the triage score. The old key was `signal`, which ran 1 to 4 with a
+  // median of 1 — it could not separate anything, so the queue showed the oldest rows
+  // for ever and four months of later finds were never displayed.
+  .sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || a.name.localeCompare(b.name))
   .map((entry) => ({
     url: entry.url,
     name: entry.name,
+    score: entry.score ?? null,
     host: entry.host,
     discoveredVia: entry.discoveredVia,
     sourceCategory: entry.sourceCategory,
@@ -79,6 +84,20 @@ const queue: QueueItem[] = ((proposalsJson as ProposalsFile).entries ?? [])
     pushedAt: entry.repo?.pushedAt,
     archived: entry.repo?.archived,
   }));
+
+/**
+ * Where a listed entry and the live world disagree, written by scripts/reverify.mjs.
+ * Dead first: a 404 on the public site is the one that needs doing today.
+ */
+const RANK: Record<string, number> = { dead: 0, drift: 1, stale: 2, check: 3, unchecked: 4 };
+const health = ((healthJson as HealthFile).entries ?? [])
+  .slice()
+  .sort(
+    (a, b) =>
+      (RANK[a.findings[0]?.level] ?? 9) - (RANK[b.findings[0]?.level] ?? 9) ||
+      a.name.localeCompare(b.name),
+  );
+const healthChecked = Object.keys((healthJson as HealthFile).checked ?? {}).length;
 
 export default async function AdminPage() {
   const session = readToken((await cookies()).get(COOKIE)?.value);
@@ -123,6 +142,44 @@ export default async function AdminPage() {
                   : "GITHUB_TOKEN is not set on this deployment, so changes cannot be published yet."
               }
             />
+
+            {health.length ? (
+              <div className="border-t border-hair pt-8">
+                <p className="label mb-1 text-mute">Needs re-reading</p>
+                <p className="mb-4 text-sm leading-relaxed text-soft">
+                  Listed entries whose page no longer matches what we wrote. Re-read on a
+                  weekly sweep — {healthChecked} of {tools.length + resources.length} checked so
+                  far. Nothing here has been changed; each one needs rewriting by hand.
+                </p>
+                <div className="space-y-2">
+                  {health.slice(0, 20).map((entry) => (
+                    <div key={entry.slug} className="surface flex flex-wrap items-baseline gap-x-3 gap-y-1 p-3">
+                      <a
+                        href={`/${entry.kind}s/${entry.slug}`}
+                        className="text-sm font-medium hover:text-[var(--accent)]"
+                      >
+                        {entry.name}
+                      </a>
+                      {entry.findings.map((finding) => (
+                        <span key={finding.note} className="min-w-0 font-mono text-[11px] text-mute">
+                          <span
+                            className="mr-1.5 rounded-full px-1.5 py-px uppercase"
+                            style={
+                              finding.level === "dead"
+                                ? { background: "rgb(255 107 107 / 0.14)", color: "#ff8b8b" }
+                                : { background: "var(--accent-wash)", color: "var(--accent-soft)" }
+                            }
+                          >
+                            {finding.level}
+                          </span>
+                          {finding.note}
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
 
             <div className="border-t border-hair pt-8">
               <p className="label mb-1 text-mute">Discovery queue</p>

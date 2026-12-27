@@ -35,12 +35,18 @@ export type Proposal = {
   sourceCategory: string | null;
   kindHint: string;
   signal: number;
+  /** Triage score, 0–100, written by scripts/triage.mjs. Absent until triage has run. */
+  score?: number;
+  scoreParts?: Record<string, number>;
   claim: string | null;
   claimedTier: string | null;
   evidence: ProposalEvidence;
   repo: { stars?: number; licence?: string | null; pushedAt?: string; archived?: boolean } | null;
   status: "pending" | "approved" | "rejected";
   reason?: string;
+  /** Why triage rejected it without a person — always a fact, never a judgement. */
+  rejectedReason?: string;
+  decidedBy?: string;
   assessedAt: string;
   decidedAt?: string;
 };
@@ -205,3 +211,27 @@ export async function commitDecisions(decisions: Decision[]) {
 
   return { approved, rejected, url: commitUrl ?? result.commit.html_url };
 }
+
+/** One listed entry re-read by scripts/reverify.mjs, and what no longer matches. */
+export type HealthFinding = {
+  level: "dead" | "stale" | "drift" | "check" | "unchecked";
+  note: string;
+};
+
+export type HealthEntry = {
+  kind: "tool" | "resource";
+  slug: string;
+  name: string;
+  url: string;
+  checkedAt: string;
+  status: number | string | null;
+  blocked: boolean;
+  findings: HealthFinding[];
+};
+
+export type HealthFile = {
+  $comment?: string;
+  generatedAt?: string;
+  checked?: Record<string, string>;
+  entries: HealthEntry[];
+};
