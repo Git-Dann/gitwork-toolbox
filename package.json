@@ -16,9 +16,11 @@
     "foundry-sync": "node scripts/foundry-sync.mjs",
     "icons": "node scripts/fetch-icons.mjs",
     "previews": "node scripts/fetch-previews.mjs && node scripts/shrink-previews.mjs",
-    "shrink": "node scripts/shrink-previews.mjs"
+    "shrink": "node scripts/shrink-previews.mjs",
+    "draft": "node scripts/draft-starters.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@modelcontextprotocol/server": "^2.6.0",
     "mcp-handler": "^2.6.0",
     "next": "^16.5.3",

@@ -1,0 +1,87 @@
+name: Draft starter prompts
+
+# Writes prompts for the gaps the catalogue reveals — areas where tools have been
+# researched heavily but nothing has been written to help anyone use them well — and
+# opens a pull request with whatever clears the quality gate.
+#
+# It never publishes. Production deploys from the default branch, so a workflow that
+# committed straight to it would put unreviewed writing on an indexed site. Drafts land in
+# data/drafts.json on a branch; moving one into data/additions.json is a person's decision.
+on:
+  schedule:
+    # First Monday-ish of the month, 08:00 UTC — an hour after the discovery sweep so the
+    # gap analysis reads a queue that has already been refreshed.
+    - cron: "0 8 1-7 * 1"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many gaps to draft for"
+        required: false
+        default: "4"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # The gap analysis reads generated data, so it has to be current.
+      - run: npm run data
+
+      - name: Draft for the widest gaps
+        id: draft
+        # pipefail matters here: without it the exit code is tee's, so a drafter that died
+        # for want of a key would report success and the next step would then fail on a
+        # missing drafts.json, which reads as a different fault than the one that happened.
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/draft-starters.mjs --count=${{ inputs.count || '4' }} 2>&1 | tee draft.log
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Open a pull request
+        run: |
+          kept=$(node -e "const d=require('./data/drafts.json');console.log(d.entries.length)")
+          if [ "$kept" = "0" ]; then
+            echo "nothing cleared the gate this month — no pull request"
+            exit 0
+          fi
+
+          git config user.name "toolbox-drafts"
+          git config user.email "noreply@gitwork.co.uk"
+          branch="drafts/$(date +%Y-%m-%d)"
+          git checkout -b "$branch"
+          git add data/drafts.json
+          git commit -m "Draft $kept starter prompts for review"
+          git push -u origin "$branch"
+
+          {
+            echo "$kept drafted prompts, each measured against the published corpus before being kept."
+            echo
+            echo "Nothing here is live. To publish one, move its entry from \`data/drafts.json\` into"
+            echo "\`data/additions.json\`, then run \`npm run data\` to validate."
+            echo
+            echo '```'
+            cat draft.log
+            echo '```'
+            echo
+            echo "The gate: at least 8 numbered steps, a failure mode named in 40% of them, and steps"
+            echo "averaging 130 characters — the median of the 245 published starters that have"
+            echo "gradeable steps. Roughly a quarter of what is already on the site would clear it."
+          } > body.md
+
+          gh pr create --title "Drafted starter prompts — $kept for review" --body-file body.md --base "${{ github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
