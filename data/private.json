@@ -1,0 +1,16 @@
+{
+  "$comment": "Slugs held but not published. The public exports in src/lib/data.ts filter these out; /admin still shows them. Kept here rather than on the entry itself because the Foundry starters are synced from Foundry, and a re-sync would overwrite a flag set on the record.",
+  "starters": [
+    "bridge",
+    "foundry-build-prompt",
+    "foundry-design-system-prompt",
+    "pulse-fix-ai-era-readiness",
+    "pulse-fix-legal-compliance",
+    "pulse-fix-performance-core-web-vitals",
+    "pulse-fix-security-authentication",
+    "pulse-fix-seo-ai-discoverability",
+    "pulse-scan-action-plan"
+  ],
+  "tools": [],
+  "resources": []
+}

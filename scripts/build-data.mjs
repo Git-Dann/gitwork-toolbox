@@ -25,6 +25,15 @@ const OUT_DIR = join(ROOT, "src", "data", "generated");
 const read = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
 const sheets = read("data/source/workbook-sheets.json");
 const starterExport = read("data/source/foundry-starters.json");
+
+/**
+ * Slugs we hold but do not publish. Kept in its own file rather than on the record,
+ * because the Foundry starters are synced from Foundry and a re-sync would quietly undo
+ * a flag set on the entry itself.
+ */
+const withheld = read("data/private.json") ?? { starters: [], tools: [], resources: [] };
+const isPrivate = (kind, slug, entry) =>
+  Boolean(entry?.private) || (withheld[kind] ?? []).includes(slug);
 const overrides = read("data/overrides.json");
 const additions = read("data/additions.json");
 
@@ -521,6 +530,7 @@ const starters = starterExport.map((item) => {
     keywords: content.keywords ?? [],
     promptText,
     promptWords: promptText ? promptText.split(/\s+/).length : 0,
+    private: isPrivate("starters", slug, item),
     ...flagsFor("starters", slug),
   };
 });
@@ -544,6 +554,9 @@ for (const entry of additionsByKind.starter) {
     keywords: entry.keywords ?? [],
     promptText,
     promptWords: promptText ? promptText.split(/\s+/).length : 0,
+    // Held but not published — see src/lib/data.ts. Foundry's own build prompts describe
+    // the studio's platform rather than anything a reader can act on.
+    private: isPrivate("starters", slug, entry),
     addedAt: entry.addedAt,
     addedBy: clean(entry.addedBy),
     ...{
@@ -754,8 +767,17 @@ for (const r of resources) {
   ]);
 }
 
+/**
+ * Everything the public side is allowed to see. The search index is served at
+ * /search-index.json and the counts are rendered on every page, so a withheld entry
+ * reaching either of those makes the flag worthless.
+ */
+const publicTools = tools.filter((t) => !t.private);
+const publicStarters = starters.filter((s) => !s.private);
+const publicResources = resources.filter((r) => !r.private);
+
 const searchIndex = [
-  ...tools.map((t) => ({
+  ...publicTools.map((t) => ({
     kind: "tool",
     slug: t.slug,
     name: t.name,
@@ -765,7 +787,7 @@ const searchIndex = [
     badge: t.pricing,
     pick: isPick(t),
   })),
-  ...starters.map((s) => ({
+  ...publicStarters.map((s) => ({
     kind: "starter",
     slug: s.slug,
     name: s.name,
@@ -775,7 +797,7 @@ const searchIndex = [
     badge: s.typeLabel,
     pick: s.recommended || s.featured,
   })),
-  ...resources.map((r) => ({
+  ...publicResources.map((r) => ({
     kind: "resource",
     slug: r.slug,
     name: r.name,
@@ -803,15 +825,15 @@ const counts = {
     tools.filter((t) => t.approved).length +
     resources.filter((r) => r.approved).length +
     starters.filter((s) => s.approved).length,
-  starters: starters.length,
-  prompts: starters.filter((s) => s.type === "PROMPT").length,
-  skills: starters.filter((s) => s.type === "SKILL").length,
-  kits: starters.filter((s) => s.type === "KIT").length,
-  starterCollections: starters.filter((s) => s.type === "COLLECTION").length,
-  plugins: starters.filter((s) => s.type === "PLUGIN").length,
+  starters: publicStarters.length,
+  prompts: publicStarters.filter((s) => s.type === "PROMPT").length,
+  skills: publicStarters.filter((s) => s.type === "SKILL").length,
+  kits: publicStarters.filter((s) => s.type === "KIT").length,
+  starterCollections: publicStarters.filter((s) => s.type === "COLLECTION").length,
+  plugins: publicStarters.filter((s) => s.type === "PLUGIN").length,
   resources: resources.length,
   categories: categories.length,
-  entries: tools.length + resources.length + starters.length,
+  entries: publicTools.length + publicResources.length + publicStarters.length,
   recent: recentlyAdded.length,
 };
 

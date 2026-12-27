@@ -48,6 +48,8 @@ export type Tool = AdminFlags &
   domain: string;
   icon: string | null;
   preview: string | null;
+  /** Held but not published. Public exports in lib/data.ts filter these out. */
+  private?: boolean;
   /** Every searchable field of this record, deduplicated to words. Never displayed. */
   search: string;
 };
@@ -70,6 +72,8 @@ export type Resource = AdminFlags &
   domain: string;
   icon: string | null;
   preview: string | null;
+  /** Held but not published. Public exports in lib/data.ts filter these out. */
+  private?: boolean;
   /** Every searchable field of this record, deduplicated to words. Never displayed. */
   search: string;
 };
@@ -83,6 +87,8 @@ export type Starter = AdminFlags &
   type: StarterType;
   typeLabel: string;
   tags: string[];
+  /** Held but not published. Public exports in lib/data.ts filter these out. */
+  private?: boolean;
   /** Every searchable field of this record, deduplicated to words. Never displayed. */
   search: string;
   featured: boolean;

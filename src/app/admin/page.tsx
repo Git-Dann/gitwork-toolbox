@@ -5,7 +5,9 @@ import { AdminLogin } from "@/components/admin-login";
 import { ProposalQueue, type QueueItem } from "@/components/proposal-queue";
 import { Container, PageHeader, Panel } from "@/components/page-shell";
 import { COOKIE, authConfigured, githubConfigured, readToken } from "@/lib/admin";
-import { groups, resources, starters, tools } from "@/lib/data";
+// The portal is the one place that must see withheld entries — otherwise "hidden" means
+// "lost", and nobody can ever unhide one.
+import { allResources, allStarters, allTools, groups, resources, tools } from "@/lib/data";
 import type { AdminItem } from "@/lib/types";
 import proposalsJson from "@/../data/proposals.json";
 import healthJson from "@/../data/health.json";
@@ -19,7 +21,7 @@ export const dynamic = "force-dynamic";
 const areaName = (slug: string) => groups.find((group) => group.slug === slug)?.name ?? slug;
 
 const items: AdminItem[] = [
-  ...tools.map((tool) => ({
+  ...allTools.map((tool) => ({
     kind: "tools" as const,
     slug: tool.slug,
     name: tool.name,
@@ -31,7 +33,7 @@ const items: AdminItem[] = [
     approved: tool.approved,
     note: tool.adminNote,
   })),
-  ...starters.map((starter) => ({
+  ...allStarters.map((starter) => ({
     kind: "starters" as const,
     slug: starter.slug,
     name: starter.name,
@@ -43,7 +45,7 @@ const items: AdminItem[] = [
     approved: starter.approved,
     note: starter.adminNote,
   })),
-  ...resources.map((resource) => ({
+  ...allResources.map((resource) => ({
     kind: "resources" as const,
     slug: resource.slug,
     name: resource.name,

@@ -16,9 +16,22 @@ import type {
 } from "./types";
 
 export const meta = metaJson as Meta;
-export const tools = toolsJson as Tool[];
-export const resources = resourcesJson as Resource[];
-export const starters = startersJson as Starter[];
+/**
+ * Everything, private entries included. Only /admin should import these: an entry marked
+ * private is one we hold but do not publish — Foundry's own build prompts, say, which
+ * describe the studio's platform rather than anything a reader can use.
+ */
+export const allTools = toolsJson as Tool[];
+export const allResources = resourcesJson as Resource[];
+export const allStarters = startersJson as Starter[];
+
+/**
+ * The public shelf. Every page, the search index, the sitemap and the MCP server read
+ * these, so a surface added later is private-safe without anyone remembering to filter.
+ */
+export const tools = allTools.filter((item) => !item.private);
+export const resources = allResources.filter((item) => !item.private);
+export const starters = allStarters.filter((item) => !item.private);
 const shortlistSections = shortlistJson as ShortlistSection[];
 
 /**
