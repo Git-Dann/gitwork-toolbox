@@ -8942,6 +8942,96 @@
       "kind": "tool",
       "addedAt": "2026-12-17T09:55:42.000Z",
       "addedBy": "Dan"
+    },
+    {
+      "name": "Playwright MCP",
+      "website": "https://github.com/microsoft/playwright-mcp",
+      "what": "Microsoft's MCP server that hands an agent a real browser, driven through the accessibility tree rather than screenshots — so it reads and clicks structured elements instead of guessing at pixels, and does not need a vision model.",
+      "category": "AI coding / MCP servers",
+      "pricing": "Free",
+      "priceDetail": "Free and open source, Apache-2.0. Published as @playwright/mcp.",
+      "usefulness": "High",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "The accessibility-tree approach is the point. Screenshot-driven browser agents are slow, expensive and brittle; this gives the model the same tree a screen reader uses, which is deterministic and cheap.",
+        "Still pre-1.0 at v0.0.88 despite being Microsoft's and shipping constantly — last published 17 December 2026. The version number is a statement about the API, not about whether it works.",
+        "Worth pairing with how we already use Playwright for verification. The same browser, driven by the agent rather than a script."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-27T09:42:11.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Chrome DevTools MCP",
+      "website": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "what": "The Chrome DevTools team's MCP server: lets an agent open a page, read the console and network panels, run performance traces and inspect the DOM — the debugging surface a developer actually uses, exposed as tools.",
+      "category": "AI coding / MCP servers",
+      "pricing": "Free",
+      "priceDetail": "Free and open source, BSD-3-Clause. Published as chrome-devtools-mcp.",
+      "usefulness": "High",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "v1.17.0 and past 1.0, unlike most of this category, with a release on 17 December 2026. From the Chrome DevTools team rather than a wrapper around them.",
+        "This is the one that closes the loop on 'it works on my machine': the agent can read the console errors and the network waterfall itself instead of being told about them.",
+        "Overlaps Playwright MCP on navigation. The split worth keeping in mind: Playwright for driving a flow, this for diagnosing why the flow broke."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-27T09:42:11.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Next.js DevTools MCP",
+      "website": "https://github.com/vercel/next-devtools-mcp",
+      "what": "Vercel's MCP server for inspecting a running Next.js app — builds, routes and the dev-server internals — so an agent can reason about the framework's own state rather than only the source files.",
+      "category": "AI coding / MCP servers",
+      "pricing": "Free",
+      "priceDetail": "Free and open source, MIT. Published as next-devtools-mcp; stdio transport only.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Directly relevant to us — every site we ship is Next.js — but at v0.4.2 and last published 28 November 2026 it is the least settled of this batch.",
+        "stdio only, so it runs as a local process rather than a URL. That rules it out of the hosted clients and means one setup per machine.",
+        "MIT, so nothing to worry about on client work."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-27T09:42:11.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "Vercel MCP",
+      "website": "https://mcp.vercel.com",
+      "what": "Vercel's hosted MCP server at mcp.vercel.com — searches their documentation, manages projects and deployments, reads deployment logs and queries Web Analytics. Remote, over streamable HTTP with OAuth.",
+      "category": "AI coding / MCP servers",
+      "pricing": "Free",
+      "priceDetail": "Available on all Vercel plans at no extra cost, subject to Vercel's AI Product Terms. Needs a Vercel account and an OAuth grant; there is no anonymous access.",
+      "usefulness": "High",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Read Vercel's own warning before connecting it to anything: 'Connecting to Vercel MCP grants the AI system you're using the same access as your Vercel user account.' On an account that holds client deployments, that is the whole estate, not one project.",
+        "Hosted and remote, so there is nothing to install — the URL goes straight into Claude Code, Cursor, VS Code or Claude's connectors. That also means Vercel sees the traffic.",
+        "The deployment-log tools are the useful half day to day: an agent can read why a build failed instead of you pasting it in."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-27T09:42:11.000Z",
+      "addedBy": "Dan"
+    },
+    {
+      "name": "mcp-remote",
+      "website": "https://github.com/punkpeye/mcp-remote",
+      "what": "A bridge, not a server: wraps a remote HTTP MCP server so a client that only speaks local stdio can reach it, handling the OAuth dance on the way. The standard answer to 'my editor will not take a URL'.",
+      "category": "AI coding / MCP servers",
+      "pricing": "Free",
+      "priceDetail": "Free and open source, MIT. Run with npx, no install.",
+      "usefulness": "Medium",
+      "buildVerdict": "Don't build - just use it",
+      "notes": [
+        "Worth knowing exists before you conclude a remote MCP server is incompatible with your editor. Most stdio-only clients are one npx line away from working.",
+        "v0.20.0, published 26 December 2026, so actively maintained — but pre-1.0, and it sits in the auth path of every call it proxies.",
+        "A proxy you run locally. Fine for your own machine; think harder before putting it in anything shared."
+      ],
+      "kind": "tool",
+      "addedAt": "2026-12-27T09:42:11.000Z",
+      "addedBy": "Dan"
     }
   ]
 }
