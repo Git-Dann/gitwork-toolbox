@@ -1,0 +1,25 @@
+{
+  "$comment": "Text replacements applied to synced Foundry starters at build time. The prompts themselves are good and worth publishing; only the studio's name in them is not, and the source file is overwritten by foundry-sync, so edits made there would not survive. Longest match first — order is significant.",
+  "starters": [
+    ["Gitwork's own four-step discovery→spec method", "a four-step discovery→spec method"],
+    ["Gitwork's seven project archetypes", "Seven project archetypes"],
+    ["Gitwork's marketing-site build kit", "A marketing-site build kit"],
+    ["Gitwork's Web Starter architecture", "a shared Web Starter architecture"],
+    ["Gitwork's index of reusable skills", "An index of reusable skills"],
+    ["Gitwork's discovery→spec skill", "A discovery→spec skill"],
+    ["every Gitwork-built marketing site", "every marketing site built this way"],
+    ["Gitwork's own catalogue", "A catalogue"],
+    ["Gitwork's blueprint map", "A blueprint map"],
+    ["Gitwork's four-step method", "The four-step method"],
+    ["the same pool Gitwork draws from", "the same pool a studio draws from"],
+    ["every Gitwork project", "every project"],
+    ["Gitwork's archetypes", "The archetypes"],
+    ["Gitwork's library", "this library"],
+    ["a Gitwork product lead", "a product lead"],
+    ["Gitwork's pool", "a shared pool"],
+    ["the Gitwork way", "in a consistent way"],
+    ["consultant for Gitwork", "consultant for a studio"],
+    ["at Gitwork", "at a studio"],
+    ["for Gitwork", "for a studio"]
+  ]
+}

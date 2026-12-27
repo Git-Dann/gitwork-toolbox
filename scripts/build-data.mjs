@@ -32,6 +32,18 @@ const starterExport = read("data/source/foundry-starters.json");
  * a flag set on the entry itself.
  */
 const withheld = read("data/private.json") ?? { starters: [], tools: [], resources: [] };
+
+/**
+ * De-branding applied to synced starters. The prompts are worth publishing; the studio's
+ * name inside them is not, and foundry-sync overwrites the source, so an edit made there
+ * would not survive. Applied longest-first, which is why the file's order matters.
+ */
+const rewrites = (read("data/rewrites.json") ?? { starters: [] }).starters ?? [];
+const open = (value) => {
+  let text = String(value ?? "");
+  for (const [from, to] of rewrites) text = text.split(from).join(to);
+  return text;
+};
 const isPrivate = (kind, slug, entry) =>
   Boolean(entry?.private) || (withheld[kind] ?? []).includes(slug);
 const overrides = read("data/overrides.json");
@@ -513,13 +525,13 @@ const TYPE_META = {
 const starterSlugs = new Set();
 const starters = starterExport.map((item) => {
   const content = item.content ?? {};
-  const promptText = clean(content.promptText);
+  const promptText = open(clean(content.promptText));
   const slug = uniqueSlug(item.slug || slugify(item.name), starterSlugs);
   return {
     slug,
     name: item.name,
-    summary: item.summary ?? "",
-    description: item.description ?? "",
+    summary: open(item.summary),
+    description: open(item.description),
     type: item.type,
     typeLabel: TYPE_META[item.type]?.singular ?? item.type,
     tags: item.tags ?? [],
