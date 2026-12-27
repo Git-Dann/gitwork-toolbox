@@ -36,7 +36,29 @@ const slugify = (value) =>
     .replace(/^-|-$/g, "");
 
 const exported = JSON.parse(readFileSync(EXPORT_PATH, "utf8"));
-const starters = Array.isArray(exported) ? exported : (exported.starters ?? exported.entries ?? []);
+let starters = Array.isArray(exported) ? exported : (exported.starters ?? exported.entries ?? []);
+
+/**
+ * Prompts we hold but do not publish, stripped from the export itself rather than
+ * filtered downstream. This repository is public: the earlier arrangement withheld them
+ * from the site while leaving the full text of Foundry's own build prompts sitting in
+ * data/source for anyone to read. A fresh export from Foundry restores them, so the strip
+ * has to happen here, every run.
+ *
+ * Deliberately not subject to --dry-run. A dry run that leaves withheld prompts sitting
+ * in a public repository has done the wrong thing, and the strip only ever removes.
+ */
+const withheld = new Set(
+  (JSON.parse(readFileSync("data/private.json", "utf8")).starters ?? []),
+);
+const strippable = starters.filter((starter) => withheld.has(starter.slug));
+if (strippable.length) {
+  starters = starters.filter((starter) => !withheld.has(starter.slug));
+  writeFileSync(EXPORT_PATH, `${JSON.stringify(starters, null, 2)}\n`);
+  console.log(
+    `stripped ${strippable.length} withheld prompts from the export: ${strippable.map((s) => s.name).join(", ")}`,
+  );
+}
 
 const existing = JSON.parse(readFileSync("src/data/generated/starters.json", "utf8"));
 const additions = JSON.parse(readFileSync("data/additions.json", "utf8"));

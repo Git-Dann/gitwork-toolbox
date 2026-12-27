@@ -46,6 +46,22 @@ const open = (value) => {
 };
 const isPrivate = (kind, slug, entry) =>
   Boolean(entry?.private) || (withheld[kind] ?? []).includes(slug);
+
+// A withheld prompt reaching the source file means someone re-exported from Foundry over
+// the top of the strip. Failing here is the point: this repository is public, so a silent
+// pass would put the full text back where anyone can read it.
+{
+  const back = starterExport.filter((item) =>
+    (withheld.starters ?? []).includes(item.slug ?? slugify(item.name ?? "")),
+  );
+  if (back.length) {
+    throw new Error(
+      `${back.length} withheld prompt(s) are back in data/source/foundry-starters.json: ` +
+        `${back.map((item) => item.name).join(", ")}. ` +
+        `Run \`npm run foundry-sync\` to strip them, or remove them from data/private.json if they are meant to be published.`,
+    );
+  }
+}
 const overrides = read("data/overrides.json");
 const additions = read("data/additions.json");
 
