@@ -1,6 +1,6 @@
 {
   "$comment": "Where a listed entry and the live world disagree. Written by scripts/reverify.mjs; nothing here changes an entry, it only says which ones need rereading.",
-  "generatedAt": "2026-12-27T09:56:38.014Z",
+  "generatedAt": "2026-12-31T14:58:28.682Z",
   "checked": {
     "appless-thesys": "2026-12-27T09:56:29.959Z",
     "gatheros": "2026-12-27T09:56:29.501Z",
@@ -141,7 +141,127 @@
     "cleanup-pictures": "2026-12-27T09:56:37.457Z",
     "cody-sourcegraph": "2026-12-27T09:56:37.789Z",
     "tabnine": "2026-12-27T09:56:37.898Z",
-    "refact-ai": "2026-12-27T09:56:37.707Z"
+    "refact-ai": "2026-12-27T09:56:37.707Z",
+    "blackbox-ai": "2026-12-31T14:58:16.422Z",
+    "sourcery": "2026-12-31T14:58:16.318Z",
+    "jules": "2026-12-31T14:58:16.364Z",
+    "tempo": "2026-12-31T14:58:16.459Z",
+    "create": "2026-12-31T14:58:16.699Z",
+    "rork": "2026-12-31T14:58:16.878Z",
+    "mistral": "2026-12-31T14:58:17.116Z",
+    "cohere": "2026-12-31T14:58:16.921Z",
+    "together-ai": "2026-12-31T14:58:16.842Z",
+    "fireworks-ai": "2026-12-31T14:58:17.250Z",
+    "baseten": "2026-12-31T14:58:17.335Z",
+    "runpod": "2026-12-31T14:58:17.255Z",
+    "cerebras": "2026-12-31T14:58:17.352Z",
+    "anyscale": "2026-12-31T14:58:17.450Z",
+    "botpress": "2026-12-31T14:58:17.781Z",
+    "chatbase": "2026-12-31T14:58:17.770Z",
+    "voiceflow": "2026-12-31T14:58:18.162Z",
+    "retell-ai": "2026-12-31T14:58:17.703Z",
+    "bland": "2026-12-31T14:58:18.049Z",
+    "langflow": "2026-12-31T14:58:18.098Z",
+    "mindstudio": "2026-12-31T14:58:18.004Z",
+    "manus": "2026-12-31T14:58:18.895Z",
+    "budibase": "2026-12-31T14:58:18.091Z",
+    "softr": "2026-12-31T14:58:18.757Z",
+    "noloco": "2026-12-31T14:58:18.167Z",
+    "weweb": "2026-12-31T14:58:18.686Z",
+    "base44": "2026-12-31T14:58:18.346Z",
+    "durable": "2026-12-31T14:58:19.121Z",
+    "hex": "2026-12-31T14:58:18.649Z",
+    "deepnote": "2026-12-31T14:58:19.018Z",
+    "rows": "2026-12-31T14:58:19.798Z",
+    "julius": "2026-12-31T14:58:18.990Z",
+    "equals": "2026-12-31T14:58:19.349Z",
+    "adobe-express": "2026-12-31T14:58:19.341Z",
+    "microsoft-designer": "2026-12-31T14:58:19.227Z",
+    "kittl": "2026-12-31T14:58:20.335Z",
+    "lovart": "2026-12-31T14:58:19.689Z",
+    "polymet": "2026-12-31T14:58:19.509Z",
+    "visily": "2026-12-31T14:58:19.874Z",
+    "flair": "2026-12-31T14:58:19.629Z",
+    "mockey": "2026-12-31T14:58:19.820Z",
+    "synthesia": "2026-12-31T14:58:20.208Z",
+    "heygen": "2026-12-31T14:58:19.933Z",
+    "kapwing": "2026-12-31T14:58:21.253Z",
+    "veed": "2026-12-31T14:58:20.109Z",
+    "opus-clip": "2026-12-31T14:58:20.197Z",
+    "submagic": "2026-12-31T14:58:21.193Z",
+    "pika": "2026-12-31T14:58:20.752Z",
+    "luma-dream-machine": "2026-12-31T14:58:20.823Z",
+    "stability-ai": "2026-12-31T14:58:21.525Z",
+    "civitai": "2026-12-31T14:58:20.528Z",
+    "openart": "2026-12-31T14:58:21.045Z",
+    "lexica": "2026-12-31T14:58:21.162Z",
+    "prompthero": "2026-12-31T14:58:21.489Z",
+    "reve": "2026-12-31T14:58:21.500Z",
+    "topaz-labs": "2026-12-31T14:58:21.534Z",
+    "pixelcut": "2026-12-31T14:58:21.591Z",
+    "let-s-enhance": "2026-12-31T14:58:22.156Z",
+    "adobe-podcast": "2026-12-31T14:58:21.858Z",
+    "aiva": "2026-12-31T14:58:22.999Z",
+    "otter-ai": "2026-12-31T14:58:21.913Z",
+    "fireflies": "2026-12-31T14:58:21.765Z",
+    "circleback": "2026-12-31T14:58:21.788Z",
+    "bluedot": "2026-12-31T14:58:22.157Z",
+    "jamie": "2026-12-31T14:58:23.593Z",
+    "tl-dv": "2026-12-31T14:58:22.933Z",
+    "tactiq": "2026-12-31T14:58:22.162Z",
+    "semantic-scholar": "2026-12-31T14:58:22.599Z",
+    "connected-papers": "2026-12-31T14:58:22.612Z",
+    "researchrabbit": "2026-12-31T14:58:22.696Z",
+    "humata": "2026-12-31T14:58:23.021Z",
+    "pdf-ai": "2026-12-31T14:58:22.952Z",
+    "you-com": "2026-12-31T14:58:23.245Z",
+    "superhuman": "2026-12-31T14:58:23.462Z",
+    "notion-calendar": "2026-12-31T14:58:23.622Z",
+    "sunsama": "2026-12-31T14:58:23.305Z",
+    "reclaim": "2026-12-31T14:58:23.273Z",
+    "todoist": "2026-12-31T14:58:24.075Z",
+    "trello": "2026-12-31T14:58:23.650Z",
+    "tana": "2026-12-31T14:58:23.523Z",
+    "reflect": "2026-12-31T14:58:23.927Z",
+    "heptabase": "2026-12-31T14:58:23.848Z",
+    "aqua-voice": "2026-12-31T14:58:24.138Z",
+    "goblin-tools": "2026-12-31T14:58:25.362Z",
+    "delphi": "2026-12-31T14:58:24.792Z",
+    "vellum": "2026-12-31T14:58:24.167Z",
+    "kitbitz": "2026-12-31T14:58:24.211Z",
+    "forge-ui8": "2026-12-31T14:58:25.544Z",
+    "spherium": "2026-12-31T14:58:24.410Z",
+    "bible-strong-avatar-lab": "2026-12-31T14:58:24.694Z",
+    "hunk": "2026-12-31T14:58:24.693Z",
+    "agentation": "2026-12-31T14:58:24.891Z",
+    "svelte-agentation": "2026-12-31T14:58:24.971Z",
+    "svelte-shadcn-blocks": "2026-12-31T14:58:25.309Z",
+    "svelte-qblocks": "2026-12-31T14:58:25.650Z",
+    "svelte-dot-matrix": "2026-12-31T14:58:25.517Z",
+    "svelte-efferd-blocks": "2026-12-31T14:58:25.099Z",
+    "svelte-datatables-examples": "2026-12-31T14:58:25.804Z",
+    "svelte-animations": "2026-12-31T14:58:25.940Z",
+    "beautiful-ui": "2026-12-31T14:58:25.745Z",
+    "generative-loaders": "2026-12-31T14:58:26.522Z",
+    "is-agentic": "2026-12-31T14:58:26.110Z",
+    "deepsec": "2026-12-31T14:58:26.060Z",
+    "codeburn": "2026-12-31T14:58:26.946Z",
+    "boop": "2026-12-31T14:58:27.012Z",
+    "matte": "2026-12-31T14:58:26.193Z",
+    "ditther": "2026-12-31T14:58:26.901Z",
+    "ultramock": "2026-12-31T14:58:26.583Z",
+    "reelfolio": "2026-12-31T14:58:26.646Z",
+    "amicons": "2026-12-31T14:58:26.886Z",
+    "libraries-dev": "2026-12-31T14:58:26.940Z",
+    "cobe": "2026-12-31T14:58:27.063Z",
+    "shipswift-swiftui-library": "2026-12-31T14:58:27.758Z",
+    "genart-claude-code-plugin": "2026-12-31T14:58:28.682Z",
+    "watermarks-remover": "2026-12-31T14:58:28.180Z",
+    "vibeui": "2026-12-31T14:58:27.951Z",
+    "ogfolio": "2026-12-31T14:58:27.954Z",
+    "grainient": "2026-12-31T14:58:27.445Z",
+    "codenotch": "2026-12-31T14:58:28.059Z",
+    "bettermouse": "2026-12-31T14:58:28.000Z"
   },
   "entries": [
     {
@@ -231,6 +351,81 @@
         {
           "level": "unchecked",
           "note": "could not be reached this run (error:fetch failed)"
+        }
+      ]
+    },
+    {
+      "kind": "tool",
+      "slug": "create",
+      "name": "Create",
+      "url": "https://create.xyz/",
+      "checkedAt": "2026-12-31T14:58:16.699Z",
+      "status": 200,
+      "blocked": false,
+      "findings": [
+        {
+          "level": "check",
+          "note": "page title is now \"Anything - AI app builder\""
+        }
+      ]
+    },
+    {
+      "kind": "tool",
+      "slug": "mockey",
+      "name": "Mockey",
+      "url": "https://mockey.ai/",
+      "checkedAt": "2026-12-31T14:58:19.820Z",
+      "status": 200,
+      "blocked": false,
+      "findings": [
+        {
+          "level": "check",
+          "note": "page title is now \"Free Mockup Generator with 30,000+ AI Mockup Templates\""
+        }
+      ]
+    },
+    {
+      "kind": "tool",
+      "slug": "trello",
+      "name": "Trello",
+      "url": "https://trello.com/",
+      "checkedAt": "2026-12-31T14:58:23.650Z",
+      "status": 200,
+      "blocked": false,
+      "findings": [
+        {
+          "level": "check",
+          "note": "page title is now \"Capture, organize, and tackle your to-dos from anywhere\""
+        }
+      ]
+    },
+    {
+      "kind": "tool",
+      "slug": "svelte-efferd-blocks",
+      "name": "Svelte Efferd Blocks",
+      "url": "https://sv-efferd.pages.dev/",
+      "checkedAt": "2026-12-31T14:58:25.099Z",
+      "status": "error:fetch failed",
+      "blocked": false,
+      "findings": [
+        {
+          "level": "unchecked",
+          "note": "could not be reached this run (error:fetch failed)"
+        }
+      ]
+    },
+    {
+      "kind": "tool",
+      "slug": "grainient",
+      "name": "Grainient",
+      "url": "https://grainient.supply/",
+      "checkedAt": "2026-12-31T14:58:27.445Z",
+      "status": 200,
+      "blocked": false,
+      "findings": [
+        {
+          "level": "check",
+          "note": "page title is now \"Unlimited Gradients, Animated Gradients and AI-Generated Backgrounds\""
         }
       ]
     }
